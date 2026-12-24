@@ -100,6 +100,8 @@ dialog::backdrop{background:#0007}
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:0;padding:0;margin:6px 0 16px}
 .cats label{position:relative;display:grid;justify-items:center;gap:5px;padding:8px 2px;border-radius:14px;font-size:13px;cursor:pointer;text-align:center}
 .cats label:has(:checked){background:var(--pill)}.cats .ic{width:38px;height:38px}
+#dw{font-size:14px;color:var(--mut);margin-top:2px}#dw button{color:var(--mut);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 2px}#dop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#fp{width:46px;height:36px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+.guia summary{min-height:48px;display:flex;align-items:center;font-weight:500;cursor:pointer;border-top:1px solid var(--line);list-style:none}.guia summary::-webkit-details-marker{display:none}.guia summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mut)}.guia[open]>summary::after{content:"–"}.guia ol{margin:0 0 14px;padding-left:22px;font-size:15px}.guia li{margin:5px 0}.guia p{font-size:14px;color:var(--mut);margin:0 0 14px}
 .go{width:100%;height:52px;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:600}
 .del{width:100%;height:46px;color:var(--red);font-weight:500;margin-top:4px}
 #err{color:var(--red);font-size:15px;margin:0 0 8px}.hint{font-size:14px;color:var(--mut);margin:0 0 12px}
@@ -138,8 +140,10 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 <div class="seg"><label><input type="radio" name="kind" value="v" id="kv" checked>Vencimiento</label><label><input type="radio" name="kind" value="g" id="kg">Gasto ya hecho</label></div>
 <label class="f">Nombre<input id="fn" maxlength="60" autocomplete="off" placeholder="Alquiler, luz, Netflix…"></label>
 <div class="two"><label class="f"><span id="al">Monto</span><input id="fa" inputmode="decimal" autocomplete="off" placeholder="0"></label><label class="f">Moneda<select id="fc"><option value="ARS">$ pesos</option><option value="USD">US$ dólares</option></select></label></div>
+<div id="dw" hidden><button type="button" id="dbtn">Dividir</button><span id="dop" hidden><label>Entre <input id="fp" inputmode="numeric" autocomplete="off" maxlength="2" aria-label="Entre cuántos se divide"></label><span id="dres" role="status"></span><button type="button" id="dno">No dividir</button></span></div>
 <div class="seg" id="scope" hidden><label><input type="radio" name="sc" value="all" id="sa" checked><span id="sal"></span></label><label><input type="radio" name="sc" value="one" id="so"><span id="sol"></span></label></div>
 <div class="two half"><label class="f"><span id="dl">Vence el</span><input type="date" id="fd"></label><label class="f" id="rw">Se repite<select id="fr"><option value="0">No se repite</option><option value="1">Todos los meses</option><option value="2">Cada 2 meses</option><option value="3">Cada 3 meses</option><option value="6">Cada 6 meses</option><option value="12">Todos los años</option><option value="c">En cuotas</option></select></label></div>
+<label class="f" id="vw">Se puede pagar desde<select id="fv"><option value="">Solo ese día</option></select></label>
 <label class="f" id="qw" hidden>Cantidad de cuotas<input id="fq" inputmode="numeric" autocomplete="off" placeholder="12"></label>
 <p class="hint" id="hint" hidden>Los meses anteriores al actual se cargan como pagados.</p>
 <div class="f" style="margin-bottom:0">Categoría</div><div class="cats" id="cats" role="radiogroup" aria-label="Categoría"></div>
@@ -153,6 +157,7 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 <h3 id="mcol">Color</h3><div class="seg tres" role="radiogroup" aria-labelledby="mcol"><label><input type="radio" name="tema" value="oscuro">Oscuro</label><label><input type="radio" name="tema" value="claro">Claro</label><label><input type="radio" name="tema" value="auto">Celular</label></div>
 <h3>Pantalla</h3>
 <label class="sw"><span>Ocultar montos<small>Por si alguien está mirando</small></span><input type="checkbox" id="ooc"></label>
+<label class="sw"><span>Dividir gastos<small>Suma la opción al cargar un monto</small></span><input type="checkbox" id="odi"></label>
 <label class="sw"><span>Números cayendo<small>Los 0 y 1 del fondo</small></span><input type="checkbox" id="ofo"></label>
 <!--DATOS--></dialog>
 
@@ -164,6 +169,7 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 
 <dialog id="idlg" aria-labelledby="it"><div class="dh"><h2 id="it">Importar movimientos</h2><button type="button" class="nav" id="iclose" aria-label="Cerrar">✕</button></div>
 <div id="i1"><p class="hint" style="margin-top:8px">Descargá el resumen de movimientos de Mercado Pago o de tu banco en Excel o CSV y elegilo acá. Si ya lo importaste, no se duplica.</p>
+<details class="guia" id="guia"><summary>¿Cómo consigo el archivo?</summary><details class="guia" name="guia"><summary>Mercado Pago</summary><ol><li>Entrá a mercadopago.com.ar, mejor desde una computadora.</li><li>Buscá <b>Tu dinero</b> o <b>Reportes</b> y elegí <b>Resumen de cuenta</b>.</li><li>Elegí el mes y tocá <b>Generar</b>.</li><li>Descargalo en <b>Excel o CSV</b>, no en PDF.</li><li>Volvé acá y elegí ese archivo.</li></ol></details><details class="guia" name="guia"><summary>Banco Provincia</summary><ol><li>Entrá a Banca Internet Provincia (BIP).</li><li>Abrí <b>Cuentas</b> y después <b>Extractos Electrónicos</b>.</li><li>Tocá la lupa de tu cuenta y después la impresora.</li><li>Elegí <b>CSV</b> y subilo acá.</li></ol></details><details class="guia" name="guia"><summary>Banco Nación</summary><ol><li>Entrá al Home Banking.</li><li>Abrí <b>Cuentas</b>, los movimientos, y elegí las fechas.</li><li>Si aparece exportar, elegí <b>Excel o CSV</b>.</li></ol><p>Si solo te da PDF, copiá la tabla de la pantalla y pegala abajo.</p></details><details class="guia" name="guia"><summary>Galicia, Santander y BBVA</summary><ol><li>Entrá al home banking desde una computadora.</li><li>Abrí <b>Cuentas</b> y los movimientos de la cuenta.</li><li>Si no hay opción de Excel, seleccioná la tabla con el mouse y copiala.</li><li>Pegala acá abajo y tocá <b>Leer lo pegado</b>.</li></ol><p>Estos bancos suelen dar el resumen en PDF, que todavía no se puede leer acá.</p></details><details class="guia" name="guia"><summary>Otro banco o billetera</summary><ol><li>Buscá <b>Movimientos</b> o <b>Resúmenes</b>.</li><li>Elegí las fechas y buscá <b>Descargar</b> o <b>Exportar</b>.</li><li>Elegí <b>Excel o CSV</b>. Si no está, copiá la tabla y pegala abajo.</li></ol></details><p>Los nombres de los botones pueden cambiar un poco según la versión.</p></details>
 <label class="f">Archivo<input type="file" id="ifile" accept=".csv,.txt,.tsv,.xls,.xlsx"></label>
 <label class="f">O pegá la tabla copiada del homebanking<textarea id="itext" placeholder="Fecha   Descripción   Importe"></textarea></label>
 <button class="go" id="iread">Leer lo pegado</button></div>
@@ -174,7 +180,7 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 {
 // Íconos: Lucide (ISC) para categorías, Simple Icons (CC0) para marcas.
 const LU=/*LU*/,SI=/*SI*/;
-const CATS={casa:['Casa','#4a6fd0','house'],serv:['Servicios','#d98200','zap'],sup:['Súper','#2f8f55','shopping-cart'],com:['Comida','#d9552b','utensils'],tra:['Transporte','#26808f','car'],sal:['Salud','#c93a5b','heart-pulse'],tar:['Tarjetas','#3c3c46','credit-card'],sus:['Suscrip.','#7a4fc4','repeat'],imp:['Impuestos','#7b6650','landmark'],edu:['Educación','#3479b8','graduation-cap'],oci:['Ocio','#b8439a','ticket'],otr:['Otros','#77777f','package']};
+const CATS={casa:['Alquiler y casa','#4a6fd0','house'],serv:['Servicios','#d98200','zap'],sup:['Súper','#2f8f55','shopping-cart'],com:['Comida','#d9552b','utensils'],del:['Delivery','#c2410c','bike'],hor:['Hormiga','#8a5a2b','coffee'],tra:['Transporte','#26808f','car'],sal:['Salud','#c93a5b','heart-pulse'],tar:['Tarjetas','#3c3c46','credit-card'],sus:['Suscrip.','#7a4fc4','repeat'],imp:['Impuestos','#7b6650','landmark'],edu:['Educación','#3479b8','graduation-cap'],hij:['Hijos','#4f8f8a','baby'],rop:['Ropa','#a0527a','shirt'],oci:['Ocio','#b8439a','ticket'],otr:['Otros','#77777f','package']};
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const $=i=>document.getElementById(i),p2=n=>String(n).padStart(2,'0'),cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -245,6 +251,10 @@ function when(o){
   const n=days(today(),o.date),d=new Date(+o.date.slice(0,4),o.date.slice(5,7)-1,+o.date.slice(8)),f=`${d.getDate()} ${MES[d.getMonth()].slice(0,3)}`;
   if(o.it.est&&!o.paid)return['Fecha a confirmar, tocá para ponerla',0];
   if(!o.paid&&n<0)return[`Venció ${n===-1?'ayer':'hace '+-n+' días'}, ${f}${o.it.mail?'. ¿Ya la pagaste?':''}`,1];
+  if(o.it.desde&&!o.paid){
+    const v=+o.date.slice(8),de=o.it.desde,ini=de<=v?o.date.slice(0,8)+p2(de):(m=>ymk(m)+'-'+p2(Math.min(de,dim(m))))(idx(o.date)-1);
+    return today()>=ini?[n===0?`Vence hoy, ${f}`:n===1?`Vence mañana, ${f}`:`Pagalo hasta el ${f}`,0]:[`Se paga del ${de} al ${v}, ${MES[d.getMonth()]}`,0];
+  }
   return[(n===0?'Hoy':n===1?'Mañana':n===-1?'Ayer':cap(DIA[d.getDay()]))+', '+f,0];
 }
 function row(o){
@@ -285,7 +295,7 @@ function draw(){
   }
   $('list').innerHTML=h;
 }
-const QUICK=[['Alquiler','casa'],['Expensas','casa'],['Luz','serv'],['Gas','serv'],['Agua','serv'],['Internet','serv'],['Celular','serv'],['Tarjeta de crédito','tar'],['Netflix','sus'],['Spotify','sus'],['Gimnasio','sal'],['Monotributo','imp']];
+const QUICK=[['Alquiler','casa'],['Expensas','casa'],['Luz','serv'],['Gas','serv'],['Agua','serv'],['Internet','serv'],['Celular','serv'],['Colegio','edu'],['Tarjeta de crédito','tar'],['Netflix','sus'],['Spotify','sus'],['Gimnasio','sal'],['Monotributo','imp']];
 
 // Pasar la hoja como en un libro: tiras encadenadas que se curvan, con el lomo a la izquierda.
 // abrir() prepara la hoja; poner(e) la mueve (0 = sin mover, 1 = ya pasada); soltar(e,sí) la termina o la devuelve
@@ -332,7 +342,7 @@ const quiet=p=>p.catch(()=>{});
 function pay(id,key,on){return quiet(save(id,()=>col.doc(id).update({paid:{[key]:on?today():null}})))}
 
 // Importar resúmenes
-const RULES=[['sup',/carrefour|coto|jumbo|disco|\bdia\b|vea|chango ?mas|makro|vital|supermerc|almacen|verduler|carnicer|\bchino\b/],['com',/rappi|pedidos ?ya|mc ?donald|burger|mostaza|starbucks|cafe|resto|pizz|heladeria|panaderia|\bbar\b|parrilla|kiosco/],['tra',/uber|cabify|didi|\bsube\b|ypf|shell|axion|puma|peaje|autopista|estacionamiento|nafta/],['serv',/edenor|edesur|epec|edelap|metrogas|naturgy|camuzzi|ecogas|litoral gas|aysa|\bluz\b|\bgas\b|\bagua\b|internet|fibertel|flow|personal|movistar|claro|telecentro|telecom|iplan|celular/],['sal',/farma|medic|osde|swiss|galeno|clinica|hospital|gimnasio|sportclub|megatlon/],['imp',/afip|arca|arba|agip|rentas|monotributo|impuesto|\biva\b|sircreb|ingresos brutos|percepci/],['edu',/universidad|colegio|escuela|instituto|curso|libreria/],['casa',/alquiler|expensas|easy|sodimac|ferreter/],['oci',/cine|hoyts|teatro|ticketek|entrada|steam|playstation/],['tar',/tarjeta|visa|mastercard|amex/]];
+const RULES=[['sup',/carrefour|coto|jumbo|disco|\bdia\b|vea|chango ?mas|makro|vital|supermerc|almacen|verduler|carnicer|\bchino\b/],['del',/rappi|pedidos ?ya|delivery/],['hor',/kiosc|starbucks|\bcafe|golosin|cigarr|tabaqu|havanna|panaderia|heladeria/],['com',/mc ?donald|burger|mostaza|resto|pizz|\bbar\b|parrilla|rotiser/],['rop',/zara|dexter|\bropa\b|zapat|indumentaria|calzado/],['hij',/pañal|panal|jugueter|niñera|ninera|pediatr/],['tra',/uber|cabify|didi|\bsube\b|ypf|shell|axion|puma|peaje|autopista|estacionamiento|nafta/],['serv',/edenor|edesur|epec|edelap|metrogas|naturgy|camuzzi|ecogas|litoral gas|aysa|\bluz\b|\bgas\b|\bagua\b|internet|fibertel|flow|personal|movistar|claro|telecentro|telecom|iplan|celular/],['sal',/farma|medic|osde|swiss|galeno|clinica|hospital|gimnasio|sportclub|megatlon/],['imp',/afip|arca|arba|agip|rentas|monotributo|impuesto|\biva\b|sircreb|ingresos brutos|percepci/],['edu',/universidad|colegio|escuela|instituto|curso|libreria/],['casa',/alquiler|expensas|easy|sodimac|ferreter/],['oci',/cine|hoyts|teatro|ticketek|entrada|steam|playstation/],['tar',/tarjeta|visa|mastercard|amex/]];
 const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const guess=n=>{const p=plain(n);return RULES.find(r=>r[1].test(p))?.[0]||(icon({name:n,cat:'otr'}).includes('stroke-width')?'otr':'sus')};
 const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return'i'+(a>>>0).toString(36)+(b>>>0).toString(36)};
@@ -348,14 +358,15 @@ function csv(t){
   for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=x}else if(x==='"'&&!f)q=true;else if(x===sep){r.push(f);f=''}else if(x==='\n'){r.push(f);out.push(r);r=[];f=''}else if(x!=='\r')f+=x}
   r.push(f);out.push(r);return out;
 }
+const tipoMP=k=>({settlement:'Pago con Mercado Pago',payouts:'Transferencia enviada',withdrawal:'Retiro de dinero',refund:'Devolución',chargeback:'Contracargo'})[plain(k??'').trim()]||'';
 function readRows(rows){
   const hd=rows.findIndex(r=>r.some(c=>/fecha|date/i.test(c))&&r.some(c=>/monto|importe|d[eé]bito|amount|valor|pesos/i.test(c))),H=(rows[hd]||[]).map(c=>plain(c??'')),at=(...l)=>{for(const x of l){const i=H.findIndex(c=>x.test(c));if(i>=0)return i}return-1};
-  const C=hd<0?null:{d:at(/^fecha$/,/fecha|date/),t:at(/descrip|concepto|detalle|comercio|establecimiento/,/transaction_type|movimiento|operacion|tipo/,/referencia/),deb:at(/debito|egreso/),cre:at(/credito|ingreso/),a:at(/net_amount|importe|monto|amount|valor/,/pesos/),usd:at(/dolares|u\$s|usd/),cur:at(/moneda|currency/)};
+  const C=hd<0?null:{d:at(/^fecha$/,/fecha|date/),t:at(/descrip|concepto|detalle|comercio|establecimiento/,/transaction_type|movimiento|operacion|tipo/,/referencia/),deb:at(/debito|egreso/),cre:at(/credito|ingreso/),a:at(/net_amount|importe|monto|amount|valor/,/pesos/),usd:at(/dolares|u\$s|usd/),cur:at(/moneda|currency/),k:at(/^transaction_type$/)};
   let out=[];
   for(const r of rows.slice(hd+1)){
     let date,name,a,cur='ARS';
     if(C){
-      date=toDate(r[C.d]??'');name=r[C.t];const D=C.deb>=0&&C.deb!==C.cre;
+      date=toDate(r[C.d]??'');name=String(r[C.t]??'').trim()||tipoMP(r[C.k]);const D=C.deb>=0&&C.deb!==C.cre;
       a=D?-Math.abs(toNum(r[C.deb])):toNum(r[C.a]);
       if(C.usd>=0&&C.usd!==C.a&&C.usd!==C.deb&&!a){a=toNum(r[C.usd]);if(D)a=-Math.abs(a);cur='USD'}
       if(C.cur>=0&&/usd|u\$s|dolar/.test(plain(r[C.cur]??'')))cur='USD';
@@ -485,19 +496,31 @@ $('cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<label><input type="radio
 const F=$('form'),val=n=>F.elements[n].value;
 function sync(){
   const g=val('kind')==='g',r=$('fr').value,rep=!g&&r!=='0',cur=edit&&items.find(i=>i.id===edit.id);
-  $('rw').hidden=g;$('qw').hidden=g||r!=='c';
+  $('rw').hidden=$('vw').hidden=g;partes();
+$('qw').hidden=g||r!=='c';
   $('al').textContent=rep&&r==='c'?'Monto de cada cuota':'Monto';
   $('dl').textContent=g?'Fecha':rep?(r==='c'?'Primera cuota':'Primer vencimiento'):'Vence el';
   $('hint').hidden=!!cur||!rep||!($('fd').value&&idx($('fd').value)<idx(today()));
-  const sc=cur?.rep&&rep&&parse($('fa').value)!==amountOf(cur,edit.key);
+  const sc=cur?.rep&&rep&&Math.abs(parse($('fa').value)/parte()-amountOf(cur,edit.key))>.004;
   $('scope').hidden=!sc;
 }
+// Dividir un gasto: se guarda solo tu parte. Aparece únicamente si se activa en Opciones
+let div=1;
+const parte=()=>aj.dividir&&div>1?div:1;
+function partes(){
+  $('dw').hidden=!aj.dividir;$('dbtn').hidden=div>1;$('dop').hidden=!(div>1);
+  const a=parse($('fa').value);$('dres').textContent=a>0?`Tu parte: ${money(a/div,$('fc').value)}`:'';
+}
+$('dbtn').onclick=()=>{div=2;$('fp').value='2';sync();$('fp').focus()};$('dno').onclick=()=>{div=1;sync()};
+$('fp').oninput=()=>{const n=parseInt($('fp').value);if(n>1)div=n};
+$('fv').insertAdjacentHTML('beforeend',Array.from({length:28},(_,i)=>`<option value="${i+1}">El día ${i+1}</option>`).join(''));
 function open_(o={}){
   edit=o.id?{id:o.id,key:o.key,m:o.m}:null;F.reset();
   const it=edit&&items.find(i=>i.id===edit.id)||{kind:o.kind||'v',name:o.name||'',cur:'ARS',cat:o.cat||'otr',date:o.date||sel||(M===idx(today())?today():ymk(M)+'-01'),rep:o.rep||0};
   $(it.kind==='g'?'kg':'kv').checked=true;$('fn').value=it.name;$('fc').value=it.cur;$('fd').value=it.date;
   $('fr').value=it.n?'c':String(it.rep||0);$('fq').value=it.n||'';$('c-'+(CATS[it.cat]?it.cat:'otr')).checked=true;
-  $('fa').value=edit?amountOf(it,edit.key).toLocaleString('es-AR',{maximumFractionDigits:2}):'';
+  div=it.div>1?it.div:1;$('fp').value=div;$('fv').value=it.desde||'';
+  $('fa').value=edit?(Math.round(amountOf(it,edit.key)*parte()*100)/100).toLocaleString('es-AR',{maximumFractionDigits:2}):'';
   $('dt').textContent=edit?'Editar':'Agregar';$('del').hidden=!edit;$('stop').hidden=!(edit&&it.rep);
   if(edit){const mn=MES[edit.m%12];$('del').textContent=it.rep?'Eliminar con todo su historial':'Eliminar';$('stop').textContent=`Dejar de repetir desde ${mn}`;$('sal').textContent=`Desde ${mn} en adelante`;$('sol').textContent=`Solo ${mn}`}
   $('err').hidden=true;sync();$('dlg').showModal();if(!edit)(o.name?$('fa'):$('fn')).focus();
@@ -507,16 +530,16 @@ $('fn').onchange=()=>{if(!edit&&val('cat')==='otr'){const n=$('fn').value,q=QUIC
 $('close').onclick=()=>$('dlg').close();
 F.onsubmit=e=>{
   e.preventDefault();
-  const name=$('fn').value.trim(),a=parse($('fa').value),date=$('fd').value,g=val('kind')==='g',r=$('fr').value,n=!g&&r==='c'?parseInt($('fq').value):null,rep=g?0:r==='c'?1:+r;
+  const name=$('fn').value.trim(),a=parse($('fa').value)/parte(),date=$('fd').value,g=val('kind')==='g',r=$('fr').value,n=!g&&r==='c'?parseInt($('fq').value):null,rep=g?0:r==='c'?1:+r;
   const bad=!name?['fn','Falta el nombre.']:!(a>0)?['fa','Poné un monto mayor a cero.']:!/^\d{4}-/.test(date)?['fd','Falta la fecha.']:n!==null&&!(n>0&&n<=600)?['fq','Poné cuántas cuotas son.']:null;
   if(bad){$('err').textContent=bad[1];$('err').hidden=false;$(bad[0]).focus();return}
-  const d={est:false,name,kind:g?'g':'v',cur:$('fc').value,date,rep,n,cat:val('cat')||'otr'},now=idx(today());
+  const d={est:false,desde:!g&&+$('fv').value||null,div:div>1?div:null,name,kind:g?'g':'v',cur:$('fc').value,date,rep,n,cat:val('cat')||'otr'},now=idx(today());
   const old=edit&&items.find(i=>i.id===edit.id);
   if(edit&&!old){$('dlg').close();toast('Ese ítem ya no existe.');return}
   if(old){
     const k=edit.key,was=amountOf(old,k);
     if(old.rep&&rep){
-      if(a!==was){if(val('sc')==='one')d.amts={[k]:a};else{d.hist={[k]:a};d.amts={[k]:null};for(const x in old.hist||{})if(x>k)d.hist[x]=null;for(const x in old.amts||{})if(x>k)d.amts[x]=null}}
+      if(Math.abs(a-was)>.004){if(val('sc')==='one')d.amts={[k]:a};else{d.hist={[k]:a};d.amts={[k]:null};for(const x in old.hist||{})if(x>k)d.hist[x]=null;for(const x in old.amts||{})if(x>k)d.amts[x]=null}}
     }else{
       d.amount=a;d.amts={};d.hist={};for(const x in old.amts||{})d.amts[x]=null;for(const x in old.hist||{})d.hist[x]=null;
       const p=old.paid?.[k];if(!!old.rep!==!!rep&&p)d.paid={[rep?date.slice(0,7):'once']:p};
@@ -534,9 +557,9 @@ F.onsubmit=e=>{
 $('del').onclick=()=>{const it=items.find(i=>i.id===edit.id);$('dlg').close();if(!it)return;const b=body(it);save(it.id,()=>col.doc(it.id).delete()).then(()=>toast(`${it.name} eliminado`,()=>quiet(save(it.id,()=>col.doc(it.id).set(b))))).catch(()=>{})};
 $('stop').onclick=()=>{const it=items.find(i=>i.id===edit.id),m=edit.m;$('dlg').close();if(!it)return;const was=it.end??null;save(it.id,()=>col.doc(it.id).update({end:ymk(m-1)})).then(()=>toast(`${it.name} ya no se repite`,()=>quiet(save(it.id,()=>col.doc(it.id).update({end:was}))))).catch(()=>{})};
 
-$('menu').onclick=()=>{document.querySelector(`[name=tema][value=${document.documentElement.dataset.tema}]`).checked=true;$('ooc').checked=!!aj.oculto;$('ofo').checked=aj.fondo!==false;$('mdlg').showModal()};
+$('menu').onclick=()=>{document.querySelector(`[name=tema][value=${document.documentElement.dataset.tema}]`).checked=true;$('ooc').checked=!!aj.oculto;$('odi').checked=!!aj.dividir;$('ofo').checked=aj.fondo!==false;$('mdlg').showModal()};
 $('mclose').onclick=()=>$('mdlg').close();$('mdlg').onclick=e=>{if(e.target===$('mdlg')&&e.clientX>$('mdlg').getBoundingClientRect().right)$('mdlg').close()};
-$('mdlg').onchange=e=>{const i=e.target;if(i.type==='file')return;aj=ajustar(i.name==='tema'?{tema:i.value}:i.id==='ooc'?{oculto:i.checked}:{fondo:i.checked});draw();if(col)quiet(save('_ajustes',()=>col.doc('_ajustes').set({tema:aj.tema||'oscuro',oculto:!!aj.oculto,fondo:aj.fondo!==false})))};
+$('mdlg').onchange=e=>{const i=e.target;if(i.type==='file')return;aj=ajustar(i.name==='tema'?{tema:i.value}:i.id==='ooc'?{oculto:i.checked}:i.id==='odi'?{dividir:i.checked}:{fondo:i.checked});draw();if(col)quiet(save('_ajustes',()=>col.doc('_ajustes').set({tema:aj.tema||'oscuro',oculto:!!aj.oculto,dividir:!!aj.dividir,fondo:aj.fondo!==false})))};
 // Todo lo cargado hasta este mes, para la planilla
 window.movimientos=()=>{const l=[],fin=idx(today());if(items.length)for(let m=Math.min(...items.map(i=>idx(i.date)));m<=fin;m++)for(const o of month(m))l.push({Fecha:o.date,Nombre:o.it.name,'Categoría':(CATS[o.it.cat]||CATS.otr)[0].replace('Suscrip.','Suscripciones'),Tipo:o.it.kind==='g'?'Gasto':'Vencimiento',Cuota:o.q.replace('Cuota ',''),Moneda:o.it.cur==='USD'?'Dólares':'Pesos',Monto:o.amount,Estado:o.paid?'Pagado':'Pendiente'});return l};
 $('tengo').onclick=()=>{const v=tengo();$('tform').reset();$('terr').hidden=true;$('ta').value=v===null?'':Math.max(0,v).toLocaleString('es-AR',{maximumFractionDigits:2});$('tdlg').showModal();$('ta').focus();$('ta').select()};
