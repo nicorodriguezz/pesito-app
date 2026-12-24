@@ -171,7 +171,7 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 </form></dialog>
 
 <dialog id="mdlg" aria-labelledby="mt"><div class="dh"><h2 id="mt">Opciones</h2><button type="button" class="nav" id="mclose" aria-label="Cerrar">✕</button></div>
-<div style="margin-top:14px"><button class="op" id="oan">Análisis<small>Tablas mes por mes, aumentos y consejos</small></button><button class="op" id="ome">Meta de ahorro<small id="omes">Cuánto querés guardar por mes</small></button><button class="op" id="oca">Categorías<small>Agregá las tuyas con un emoji</small></button></div>
+<div style="margin-top:14px"><button class="op" id="oan">Análisis<small>Tablas mes por mes, aumentos y consejos</small></button><button class="op" id="opu">¿Me lo puedo comprar?<small>Horas de tu trabajo, contado o cuotas</small></button><button class="op" id="oci">Cierre del mes<small>Tres datos y una idea para el que viene</small></button><button class="op" id="ome">Meta de ahorro<small id="omes">Cuánto querés guardar por mes</small></button><button class="op" id="oca">Categorías<small>Agregá las tuyas con un emoji</small></button></div>
 <h3 id="mcol">Color</h3><div class="seg tres" role="radiogroup" aria-labelledby="mcol"><label><input type="radio" name="tema" value="oscuro">Oscuro</label><label><input type="radio" name="tema" value="claro">Claro</label><label><input type="radio" name="tema" value="auto">Celular</label></div>
 <h3>Pantalla</h3>
 <label class="sw"><span>Ocultar montos<small>Por si alguien está mirando</small></span><input type="checkbox" id="ooc"></label>
@@ -185,6 +185,13 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 <div class="f" style="margin-bottom:0">Tocá la categoría y se guarda</div><div class="cats" id="rcats"></div><button type="button" class="del" id="rmas" style="color:var(--ink)">Otra fecha, dólares o más detalle</button></dialog>
 
 <dialog id="adlg" class="full" aria-labelledby="adlgt"><div class="dh"><h2 id="adlgt">Análisis</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="abody"></div></dialog>
+
+<dialog id="pdlg" aria-labelledby="pdlgt"><div class="dh"><h2 id="pdlgt">¿Me lo puedo comprar?</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div>
+<label class="f">Precio al contado, en pesos<input id="pp" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<div class="two half"><label class="f">Cuotas<input id="pc" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1"></label><label class="f">Total en cuotas<input id="pt" inputmode="decimal" autocomplete="off" placeholder="Si cambia"></label></div>
+<label class="f">Horas que trabajás por semana<input id="ph" inputmode="decimal" maxlength="4" autocomplete="off" placeholder="40"></label><div id="pres" aria-live="polite"></div></dialog>
+
+<dialog id="xdlg" aria-labelledby="xdlgt"><div class="dh"><h2 id="xdlgt">Cierre del mes</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="xb"></div></dialog>
 
 <dialog id="gdlg" aria-labelledby="gdlgt"><div class="dh"><h2 id="gdlgt">Meta de ahorro</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="gres"></div><form id="gform" novalidate>
 <label class="f">¿Para qué?<input id="gn" maxlength="40" autocomplete="off" placeholder="Vacaciones, un fondo de emergencia…"></label>
@@ -343,7 +350,7 @@ function draw(){
   $('par').style.setProperty('--n',Math.max(6,$('sum').textContent.length,has?$('tsum').textContent.length:0));
   const q=Math.round((tg-s.ARS)*100)/100;$('left').hidden=!has||M!==now||!s.ARS;$('left').textContent=q<0?`Te faltan ${money(-q,'ARS')} para pagar todo`:`Pagando todo te quedan ${money(q,'ARS')}`;
   const pd=M===now?porDia():null;$('dia').hidden=!pd;if(pd){$('dia').className=pd.libre<0?'red':'';const sm=pd.meta&&pd.libre<0&&pd.libre+meta.mes>=0;$('dia').textContent=sm?`Te faltan ${money(-pd.libre,'ARS')} para tu meta`:pd.libre<0?`Te faltan ${money(-pd.libre,'ARS')} hasta ${pd.hasta}`:`Podés gastar ${money(Math.floor(pd.libre/pd.dias),'ARS')} por día`;
-    $('left').hidden=false;$('left').textContent=(sm?'Las cuentas las cubrís':pd.libre<0?'Contando lo que vence antes':`Hasta ${pd.hasta}, con todo pago`)+(pd.meta&&!sm?' y tu meta aparte':'')}
+    $('left').hidden=false;$('left').textContent=(sm?'Las cuentas las cubrís':pd.libre<0?'Contando lo que vence antes':`Hasta ${pd.hasta}, ya descontado lo que vence antes`)+(pd.meta&&!sm?' y tu meta aparte':'')}
   avisar();
   $('lab').textContent=M<now?`Total de ${nm}`:M>now?`A pagar en ${nm}`:l.length&&!pend.length&&!old.length?`Todo pagado en ${nm}`:'Falta pagar este mes';
   $('out').textContent=M===now&&done.length?`Ya pagaste ${both(add(done))}`:M<now&&pend.length?`Quedó sin pagar ${both(add(pend))}`:'';
@@ -667,9 +674,12 @@ function aumentos(){
 }
 let vistos=[];try{vistos=JSON.parse(localStorage.getItem('pesito-vistos'))||[]}catch{}
 const clave=x=>[plain(x.it.name),today().slice(0,7),x.a].join('|');
-function avisar(){const x=aumentos().find(x=>!vistos.includes(clave(x))),b=$('aviso');b.hidden=!x||M!==idx(today());if(!x)return;
+const visto=k=>{vistos=[...vistos,k].slice(-60);try{localStorage.setItem('pesito-vistos',JSON.stringify(vistos))}catch{}avisar()};
+function avisar(){const x=aumentos().find(x=>!vistos.includes(clave(x))),b=$('aviso'),am=idx(today())-1,kc='cierre|'+ymk(am);
+  if(M===am+1&&+today().slice(8)<=7&&!vistos.includes(kc)&&month(am).length){b.hidden=false;b.firstChild.innerHTML=`<b>Ya está tu cierre de ${MES[am%12]}</b><br>Miralo en 20 segundos`;b.firstChild.onclick=()=>{visto(kc);cierre()};b.lastChild.onclick=()=>visto(kc);return}
+  b.hidden=!x||M!==idx(today());if(!x)return;
   b.firstChild.innerHTML=`<b>${esc(x.it.name)} aumentó ${x.pct}%</b><br>De ${money(x.antes,x.it.cur)} a ${money(x.a,x.it.cur)}`;b.firstChild.onclick=analisis;
-  b.lastChild.onclick=()=>{vistos=[...vistos,clave(x)].slice(-60);try{localStorage.setItem('pesito-vistos',JSON.stringify(vistos))}catch{}avisar()}}
+  b.lastChild.onclick=()=>visto(clave(x))}
 // Probabilidad de llegar a la meta: lo que queda del mes se estima con el gasto diario reciente y cuánto varía
 function calcMeta(){
   const T=today(),now=idx(T),inc=ars(ingresos(now)),sal=ars(month(now)),rest=dim(now)-+T.slice(8);if(!meta)return null;if(!inc)return{falta:1};
@@ -711,13 +721,61 @@ function analisis(){
   $('abody').innerHTML=h;$('adlg').showModal();$('adlg').scrollTop=0;
 }
 $('oan').onclick=analisis;
+const guardarAj=()=>{if(col)quiet(save('_ajustes',()=>col.doc('_ajustes').set({tema:aj.tema||'oscuro',oculto:!!aj.oculto,dividir:!!aj.dividir,fondo:aj.fondo!==false,horas:aj.horas||null})))};
+// Horas de trabajo: sueldo mensual dividido las horas del mes (semana x 52 / 12). El aguinaldo y otros cobros sueltos no cuentan
+function sueldo(){const now=idx(today());for(let m=now;m>now-3;m--){const s=ars(ingresos(m).filter(o=>o.it.rep===1));if(s)return s}return 0}
+const valorHora=()=>aj.horas>0?sueldo()/(aj.horas*52/12):0,horas=a=>valorHora()?a/valorHora():0;
+const num=(n,d=1)=>n.toLocaleString('es-AR',{maximumFractionDigits:d});
+function enHoras(a){const h=horas(a);return h<1?`${Math.max(1,Math.round(h*60))} minutos`:h<10?(x=>`${num(x)} ${x===1?'hora':'horas'}`)(Math.round(h*2)/2):`${num(h,0)} horas`}
+// Lo que se gasta por mes fuera de las cuentas fijas, según los últimos 60 días
+function variable(){const T=today(),g=items.filter(i=>i.kind==='g'&&i.cur!=='USD'&&i.date<=T&&days(i.date,T)<60),N=g.length?Math.max(...g.map(i=>days(i.date,T)))+1:0;return N>=14?g.reduce((s,i)=>s+i.amount,0)/N*30.4:null}
+// Interés mensual que hace iguales al contado y las cuotas (primera cuota al mes)
+function tasa(p,q,n){let a=0,b=5;for(let i=0;i<60;i++){const x=(a+b)/2;(q*(1-(1+x)**-n)/x>p)?a=x:b=x}return a}
+function puedo(){
+  const p=parse($('pp').value),n=Math.min(60,Math.max(1,parseInt($('pc').value)||1)),tot=n>1&&parse($('pt').value)>0?parse($('pt').value):p,q=tot/n,x=$('pres');if(!(p>0)){x.innerHTML='';return}
+  let h='';const con=(a,b)=>h+=`<div class="con"><strong>${a}</strong><span>${b}</span></div>`;
+  if(valorHora())h+=`<div class="prob" style="margin-top:14px">${enHoras(tot)}</div><p style="margin:0 0 6px">de tu trabajo. Tu hora vale ${money(Math.round(valorHora()),'ARS')}.</p>`;
+  else con('¿Cuántas horas de trabajo son?',!sueldo()?'Cargá tu sueldo como Ingreso que se repite todos los meses.':'Poné arriba cuántas horas trabajás por semana.');
+  const d=porDia();
+  if(d){const l=d.libre-p;con(l>=0?'Al contado, te alcanza':'Al contado, hoy no te alcanza',l>=0?`Te quedarían ${money(Math.floor(l/d.dias),'ARS')} por día hasta ${d.hasta}, ya descontado lo que vence antes${d.meta?' y tu meta aparte':''}.`:d.libre<=0?`Lo que tenés ya está comprometido hasta ${d.hasta}.`:`Te faltarían ${money(-l,'ARS')} para llegar hasta ${d.hasta}.`)}
+  else con('¿Te alcanza al contado?','Poné cuánta plata tenés en “Tengo” para saberlo.');
+  if(n>1){
+    const dif=tot-p,su=sueldo(),v=variable();
+    if(dif>p*.005){const i=tasa(p,q,n)*100;con(`En cuotas pagás ${money(dif,'ARS')} más`,`Es un ${num(dif/p*100)}% más, como un interés del ${num(i)}% por mes. Si tu plata guardada rinde menos que eso, conviene el contado.`)}
+    else con('Las cuotas cuestan lo mismo','Si podés pagarlas sin apretarte, convienen: la plata te rinde mientras tanto. Antes, preguntá si hay descuento por pagar al contado.');
+    if(su){const now=idx(today()),f=[];for(let m=now+1;m<=now+Math.min(n,12);m++){const a=su-ars(month(m))-(v||0)-(meta?.mes||0);f.push([m,a,a-q])}const mal=f.filter(y=>y[2]<0).length;
+      con(mal?mal===f.length?'Con la cuota no te cierran los meses que vienen':`Con la cuota, ${mal===1?'un mes no te cierra':mal+' meses no te cierran'}`:'La cuota entra en los meses que vienen',`${money(q,'ARS')} por mes${v===null?'. Todavía no cuenta tus gastos del día a día: faltan dos semanas cargadas':', contando también lo que solés gastar'}.`);
+      h+='<div class="tb"><table><thead><tr><th>Mes</th><th>Te sobra hoy</th><th>Con la cuota</th></tr></thead><tbody>'+f.map(([m,a,b])=>`<tr><th scope="row">${cap(MES[m%12])}</th><td class="${a<0?'su':''}">${money(Math.round(a),'ARS')}</td><td class="${b<0?'su':'ba'}">${money(Math.round(b),'ARS')}</td></tr>`).join('')+'</tbody></table></div>'}
+  }
+  x.innerHTML=h;
+}
+$('opu').onclick=()=>{$('mdlg').close();$('pp').value=$('pc').value=$('pt').value='';$('ph').value=aj.horas?num(aj.horas):'';puedo();$('pdlg').showModal()};
+['pp','pc','pt'].forEach(i=>$(i).oninput=puedo);
+$('ph').oninput=()=>{const h=parse($('ph').value);if(h>0&&h<=112){aj=ajustar({horas:h});puedo()}};$('ph').onchange=guardarAj;
+// Cierre: tres datos del último mes terminado y una sola sugerencia
+function cierre(){
+  const m=idx(today())-1,l=month(m).filter(o=>o.it.cur!=='USD'),pr=month(m-1).filter(o=>o.it.cur!=='USD'),nom=MES[m%12],ant=MES[(m-1)%12],s=ars(l),s0=ars(pr),inc=ars(ingresos(m));let h='';const con=(a,b)=>h+=`<div class="con"><strong>${a}</strong><span>${b}</span></div>`;
+  $('xdlgt').textContent=`Cierre de ${nom}`;
+  if(!l.length)h=`<p class="hint" style="margin-top:12px">No hay nada cargado en ${nom}. El cierre de ${MES[(m+1)%12]} va a estar acá apenas termine el mes.</p>`;
+  else{
+    const cmp=s0?`${s>s0?'Gastaste':'Fue'} ${money(Math.abs(s-s0),'ARS')} ${s>s0?'más':'menos'} que en ${ant}.`:'';
+    if(inc)con(s<=inc?`Te quedaron ${money(inc-s,'ARS')}`:`Gastaste ${money(s-inc,'ARS')} más de lo que entró`,`Entraron ${money(inc,'ARS')} y salieron ${money(s,'ARS')}. ${cmp}`);else con(`Salieron ${money(s,'ARS')}`,cmp||'Cargá tu sueldo como Ingreso y vas a ver cuánto te queda.');
+    const g=l=>l.reduce((a,o)=>{const k=CATS[o.it.cat]?o.it.cat:'otr';a[k]=(a[k]||0)+o.amount;return a},{}),A=g(l),B=g(pr),nm=k=>CATS[k][0].replace('Suscrip.','Suscripciones'),top=Object.keys(A).sort((a,b)=>A[b]-A[a])[0];
+    con(`Lo que más pesó fue ${nm(top)}`,`${money(A[top],'ARS')}: ${Math.round(A[top]/s*100)}% de todo lo que salió.`);
+    const gr=l.filter(o=>o.it.kind==='g').sort((a,b)=>b.amount-a.amount)[0];if(gr)con(`Tu gasto suelto más grande fue ${esc(gr.it.name)}`,`${money(gr.amount,'ARS')}, el ${corta(gr.date)}${horas(gr.amount)?`. Son ${enHoras(gr.amount)} de tu trabajo`:''}.`);
+    const el=k=>['sup','com','del','hor','tra','oci','rop','otr','hij'].includes(k)||k.startsWith('p_'),V=g(l.filter(o=>o.it.kind==='g')),W=g(pr.filter(o=>o.it.kind==='g')),sb=Object.keys(V).filter(k=>el(k)&&W[k]&&V[k]>W[k]*1.1).sort((a,b)=>V[b]-W[b]-V[a]+W[a])[0],mx=['del','hor','oci','rop','com'].filter(k=>V[k]).sort((a,b)=>V[b]-V[a])[0],sig=MES[(m+1)%12];
+    h+=`<h3 style="font-size:18px;font-weight:600;margin:24px 0 4px;color:var(--ink)">Una idea para ${sig}</h3><p style="margin:0 0 10px">${sb?`${nm(sb)} subió ${money(V[sb]-W[sb],'ARS')}. Volvé a lo de ${ant}: hasta ${money(W[sb]/4.3>1000?Math.round(W[sb]/4.3/100)*100:Math.round(W[sb]/4.3),'ARS')} por semana.`:mx?`Recortá un cuarto de ${nm(mx)} y te quedan ${money(Math.round(V[mx]/4),'ARS')}${meta?` para ${esc(meta.nombre||'tu meta')}`:''}.`:!inc?'Cargá tus ingresos y los gastos chicos: con eso, el próximo cierre te dice dónde ajustar.':'Venís parejo. Si te sobra algo, separalo el día que cobrás y no a fin de mes.'}</p>`;
+  }
+  $('xb').innerHTML=h;$('xdlg').showModal();
+}
+$('oci').onclick=()=>{$('mdlg').close();cierre()};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 // Carga en dos toques
 $('rap').onclick=()=>{$('ra').value='';$('rn').value='';$('rerr').hidden=true;$('rdlg').showModal();$('ra').focus()};
 $('rcats').onclick=e=>{const b=e.target.closest('[data-rc]');if(!b)return;const a=parse($('ra').value);if(!(a>0)){$('rerr').hidden=false;$('ra').focus();return}
   const k=b.dataset.rc,name=$('rn').value.trim()||CATS[k][0].replace('Suscrip.','Suscripción'),ref=col.doc();$('rdlg').close();
   quiet(save(ref.id,()=>ref.set({est:false,name,kind:'g',cur:'ARS',date:today(),rep:0,n:null,cat:k,amount:a,paid:{},amts:{},hist:{},end:null,at:Date.now()})));
-  toast(`${name}: ${money(a,'ARS')}`,()=>quiet(save(ref.id,()=>ref.delete())));sel=null;if(!flipping)M=idx(today());draw()};
+  toast(`${name}: ${money(a,'ARS')}${horas(a)>=.5?', '+enHoras(a)+' de trabajo':''}`,()=>quiet(save(ref.id,()=>ref.delete())));sel=null;if(!flipping)M=idx(today());draw()};
 $('ra').oninput=()=>$('rerr').hidden=true;
 $('rmas').onclick=()=>{const a=$('ra').value,n=$('rn').value;$('rdlg').close();open_({kind:'g',name:n});$('fa').value=a;sync()};
 $('ting').onclick=()=>{$('tdlg').close();open_({kind:'i',rep:1})};
@@ -744,7 +802,7 @@ $('cform').onsubmit=e=>{e.preventDefault();const n=limpio($('cn').value.trim()),
   $('cerr').textContent=er;$('cerr').hidden=!er;if(er)return;const l=JSON.parse(propias);l['p_'+Date.now().toString(36)]={n,e:em,c:COL[Object.keys(l).length%COL.length]};guardarCats(l).then(()=>{verCats();$('cform').reset();$('emos').querySelectorAll('button').forEach(b=>b.ariaPressed='false');toast(`${n} agregada`)}).catch(()=>{})};
 $('menu').onclick=()=>{document.querySelector(`[name=tema][value=${document.documentElement.dataset.tema}]`).checked=true;$('ooc').checked=!!aj.oculto;$('odi').checked=!!aj.dividir;$('ofo').checked=aj.fondo!==false;$('mdlg').showModal()};
 $('mclose').onclick=()=>$('mdlg').close();$('mdlg').onclick=e=>{if(e.target===$('mdlg')&&e.clientX>$('mdlg').getBoundingClientRect().right)$('mdlg').close()};
-$('mdlg').onchange=e=>{const i=e.target;if(i.type==='file')return;aj=ajustar(i.name==='tema'?{tema:i.value}:i.id==='ooc'?{oculto:i.checked}:i.id==='odi'?{dividir:i.checked}:{fondo:i.checked});draw();if(col)quiet(save('_ajustes',()=>col.doc('_ajustes').set({tema:aj.tema||'oscuro',oculto:!!aj.oculto,dividir:!!aj.dividir,fondo:aj.fondo!==false})))};
+$('mdlg').onchange=e=>{const i=e.target;if(i.type==='file')return;aj=ajustar(i.name==='tema'?{tema:i.value}:i.id==='ooc'?{oculto:i.checked}:i.id==='odi'?{dividir:i.checked}:{fondo:i.checked});draw();guardarAj()};
 // Todo lo cargado hasta este mes, para la planilla
 window.movimientos=()=>{const l=[],fin=idx(today());if(items.length)for(let m=Math.min(...items.map(i=>idx(i.date)));m<=fin;m++)for(const o of month(m).concat(ingresos(m)))l.push({Fecha:o.date,Nombre:o.it.name,'Categoría':o.it.kind==='i'?'Ingreso':(CATS[o.it.cat]||CATS.otr)[0].replace('Suscrip.','Suscripciones'),Empresa:o.it.emp||'',Tipo:{g:'Gasto',i:'Ingreso'}[o.it.kind]||'Vencimiento',Cuota:o.q.replace('Cuota ',''),Moneda:o.it.cur==='USD'?'Dólares':'Pesos',Monto:o.amount,Estado:o.it.kind==='i'?(o.paid?'Cobrado':'Por cobrar'):o.paid?'Pagado':'Pendiente'});return l};
 $('tengo').onclick=()=>{const v=tengo();$('tform').reset();$('terr').hidden=true;$('ta').value=v===null?'':Math.max(0,v).toLocaleString('es-AR',{maximumFractionDigits:2});$('tdlg').showModal();$('ta').focus();$('ta').select()};
