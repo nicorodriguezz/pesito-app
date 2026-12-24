@@ -19,8 +19,10 @@ button{background:none;border:0;padding:0;cursor:pointer}
 main{max-width:460px;margin:auto;padding:18px 18px 120px}
 h1{margin:0 0 20px;line-height:0;text-align:center}h1 svg{height:36px;width:auto}
 .total{text-align:center;margin-bottom:46px;min-height:104px}
-#sum{font-size:clamp(38px,12vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
-#usd{font-size:20px;font-weight:600}#lab,#out{color:var(--mut);font-size:15px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.par>*{text-align:center;padding:0}.par>#tengo[hidden]+*{grid-column:1/-1}
+.big{display:block;font-size:min(34px,calc(min(100vw - 36px,424px)*.8/var(--n,8)));font-weight:600;letter-spacing:-.03em;line-height:44px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big.set{display:inline-block;font-size:15px;font-weight:500;letter-spacing:0;background:var(--pill);border-radius:22px;padding:0 16px}
+.lb,#out{color:var(--mut);font-size:15px}.lb{display:block;font-size:clamp(12.5px,3.9vw,15px)}#usd{font-size:17px;font-weight:600}#left{margin:8px 0 2px;font-weight:500}#left.red{color:var(--red)}
 #mail{display:block;margin:-32px auto 40px;height:44px;padding:0 18px;border-radius:22px;background:var(--pill);font-size:15px;font-weight:500}#mail:disabled{color:var(--mut);background:none}
 #note{background:var(--pill);border-radius:14px;padding:12px 16px;margin:0 0 24px;font-size:15px}
 .cal{position:relative;perspective:1700px;perspective-origin:50% 20%;touch-action:pan-y;z-index:2}
@@ -106,7 +108,7 @@ dialog::backdrop{background:#0007}
 <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="34 -728 2763 956" role="img" aria-label="Pesito"><path fill="currentColor" d="M303 1Q254 1 217 -18Q179 -37 154 -70Q128 -104 115 -148Q102 -192 103 -243Q104 -293 117 -337Q130 -382 156 -416Q181 -449 218 -469Q255 -488 303 -488Q349 -488 390 -468Q430 -449 462 -414Q494 -380 513 -335Q531 -290 531 -240Q531 -189 513 -145Q494 -101 463 -68Q431 -35 390 -17Q349 1 303 1ZM108 214Q76 214 61 205Q46 195 43 180Q40 165 40 147V-419Q40 -437 43 -453Q46 -468 60 -478Q75 -487 107 -487Q136 -487 153 -479Q170 -471 177 -452V146Q178 164 174 180Q170 195 156 205Q141 214 108 214ZM285 -128Q315 -128 340 -143Q364 -157 379 -183Q393 -209 393 -240Q393 -273 379 -298Q365 -323 340 -337Q316 -352 285 -352Q255 -352 231 -337Q206 -322 192 -297Q178 -272 178 -240Q178 -209 192 -183Q207 -157 231 -143Q255 -128 285 -128ZM851 18Q783 18 734 -5Q684 -27 652 -64Q620 -101 604 -147Q587 -193 587 -240Q587 -314 621 -371Q655 -428 714 -461Q774 -494 851 -494Q907 -494 949 -476Q991 -458 1019 -430Q1046 -401 1060 -367Q1074 -334 1074 -303Q1074 -249 1048 -223Q1022 -197 982 -197H733Q735 -168 753 -148Q771 -127 799 -115Q827 -104 856 -104Q881 -104 899 -107Q918 -109 931 -114Q945 -118 956 -123Q966 -127 975 -131Q984 -135 992 -136Q1005 -136 1017 -128Q1029 -120 1038 -103Q1044 -92 1047 -83Q1050 -73 1050 -64Q1050 -42 1025 -23Q1001 -5 957 6Q912 18 851 18ZM733 -275H910Q926 -275 935 -281Q943 -286 943 -303Q943 -323 931 -338Q919 -354 898 -363Q877 -371 850 -371Q817 -371 790 -358Q763 -345 749 -323Q734 -301 733 -275ZM1326 17Q1300 17 1270 11Q1239 5 1210 -6Q1182 -17 1162 -32Q1142 -47 1138 -67Q1135 -77 1137 -87Q1139 -98 1145 -110Q1151 -121 1162 -134Q1170 -145 1180 -147Q1189 -150 1203 -144Q1218 -141 1234 -133Q1250 -125 1267 -117Q1283 -108 1301 -102Q1319 -96 1337 -96Q1369 -96 1387 -107Q1405 -117 1405 -135Q1405 -147 1398 -155Q1392 -163 1380 -169Q1368 -175 1353 -179Q1338 -184 1320 -189Q1303 -193 1284 -199Q1260 -206 1236 -216Q1212 -227 1193 -244Q1174 -260 1162 -285Q1151 -310 1151 -347Q1151 -394 1173 -427Q1195 -459 1238 -477Q1281 -494 1342 -494Q1361 -494 1379 -491Q1397 -489 1415 -484Q1432 -479 1449 -471Q1466 -464 1482 -454Q1510 -440 1511 -418Q1512 -396 1495 -373Q1484 -357 1473 -350Q1461 -343 1449 -347Q1433 -353 1414 -362Q1396 -371 1376 -379Q1356 -386 1335 -386Q1317 -386 1303 -381Q1290 -377 1283 -367Q1276 -358 1276 -347Q1276 -333 1284 -325Q1292 -317 1305 -312Q1318 -306 1335 -302Q1352 -298 1372 -294Q1399 -289 1428 -280Q1457 -271 1481 -255Q1505 -239 1519 -212Q1534 -185 1534 -142Q1534 -66 1480 -25Q1425 17 1326 17ZM1688 10Q1655 10 1640 0Q1626 -10 1623 -26Q1619 -42 1619 -60V-418Q1619 -436 1623 -452Q1626 -468 1641 -477Q1656 -487 1689 -487Q1722 -487 1736 -477Q1750 -467 1754 -451Q1757 -435 1757 -416V-59Q1757 -41 1754 -25Q1750 -9 1736 0Q1721 10 1688 10ZM1688 -569Q1654 -569 1638 -579Q1623 -589 1620 -606Q1616 -623 1616 -642Q1616 -662 1620 -678Q1624 -694 1639 -704Q1655 -714 1689 -714Q1723 -714 1738 -703Q1753 -693 1756 -677Q1760 -660 1760 -640Q1760 -622 1756 -605Q1753 -588 1738 -579Q1723 -569 1688 -569ZM2110 10Q2060 10 2024 -1Q1987 -12 1964 -34Q1941 -56 1930 -91Q1919 -125 1919 -173V-586Q1919 -605 1923 -620Q1926 -635 1941 -645Q1955 -654 1988 -654Q2020 -654 2035 -644Q2050 -634 2053 -619Q2057 -603 2057 -585V-178Q2057 -160 2060 -149Q2063 -138 2069 -132Q2075 -126 2085 -124Q2095 -122 2110 -122Q2131 -122 2147 -118Q2162 -115 2171 -102Q2179 -88 2179 -59Q2179 -26 2169 -11Q2159 3 2143 7Q2127 10 2110 10ZM1884 -479 1991 -478 2129 -482Q2148 -482 2163 -479Q2179 -475 2189 -461Q2198 -446 2198 -413Q2198 -382 2189 -367Q2179 -353 2164 -348Q2148 -344 2129 -344L1998 -347L1881 -346Q1853 -348 1842 -363Q1832 -378 1832 -414Q1832 -447 1845 -463Q1857 -479 1884 -479Z"/><g transform="translate(2520 -240) scale(2.71)"><circle r="91" fill="#FFC93C" stroke="currentColor" stroke-width="18"/><g transform="scale(.9)"><g fill="none" stroke="#4A2C0A" stroke-width="13" stroke-linecap="round"><path d="M-32 16Q0 46 32 16"/></g><circle cx="-31" cy="-18" r="11.5" fill="#4A2C0A"/><circle cx="31" cy="-18" r="11.5" fill="#4A2C0A"/></g></g></svg></h1>
 <p id="note" role="status" hidden></p>
 <div class="left">
-<div class="total" aria-live="polite"><div id="sum">…</div><div id="usd"></div><div id="lab">Cargando tus datos</div><div id="out"></div></div>
+<div class="total"><div class="par" id="par"><button id="tengo" hidden><span class="lb">Tengo</span><span class="big" id="tsum"></span></button><div aria-live="polite"><div id="lab" class="lb">Cargando tus datos</div><div id="sum" class="big">…</div><div id="usd"></div></div></div><p id="left" hidden></p><div id="out"></div></div>
 <button id="mail" hidden></button>
 <div class="cal" id="cal"><div id="base"></div><div class="rings" id="rings"></div></div>
 </div>
@@ -130,6 +132,12 @@ dialog::backdrop{background:#0007}
 <button type="button" class="del" id="stop" hidden></button>
 <button type="button" class="del" id="del" hidden>Eliminar</button>
 </form></dialog>
+
+<dialog id="tdlg" aria-labelledby="tt_"><form id="tform" novalidate><div class="dh"><h2 id="tt_">¿Cuánta plata tenés?</h2><button type="button" class="nav" id="tclose" aria-label="Cerrar">✕</button></div>
+<label class="f">En pesos, sumando efectivo y cuentas<input id="ta" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<p class="hint">Se descuenta solo cuando marcás algo como pagado o cargás un gasto. Cuando cobres, tocá Tengo y poné el monto nuevo.</p>
+<p id="terr" role="alert" style="color:var(--red);font-size:15px;margin:0 0 8px" hidden>Poné un monto, por ejemplo 250.000.</p>
+<button class="go">Guardar</button></form></dialog>
 
 <dialog id="idlg" aria-labelledby="it"><div class="dh"><h2 id="it">Importar movimientos</h2><button type="button" class="nav" id="iclose" aria-label="Cerrar">✕</button></div>
 <div id="i1"><p class="hint" style="margin-top:8px">Descargá el resumen de movimientos de Mercado Pago o de tu banco en Excel o CSV y elegilo acá. Si ya lo importaste, no se duplica.</p>
@@ -219,6 +227,16 @@ function late(){ // impagos de meses anteriores al actual
   return r.sort((a,b)=>a.date<b.date?-1:1);
 }
 const add=l=>l.reduce((s,o)=>(s[o.it.cur==='USD'?'USD':'ARS']+=o.amount,s),{ARS:0,USD:0});
+// Plata disponible: lo que cargaste menos lo pagado y gastado en pesos desde ese día
+let plata=null;
+function gastado(desde){
+  let s=0;const T=today();
+  for(const it of items){if(it.cur==='USD')continue;
+    if(it.kind==='g'){if(it.date>=desde&&it.date<=T)s+=it.amount}
+    else for(const k in it.paid||{})if(it.paid[k]>=desde)s+=amountOf(it,k)}
+  return s;
+}
+const tengo=()=>plata&&Math.round((plata.monto-gastado(plata.desde)+plata.base)*100)/100;
 const both=s=>[s.ARS||!s.USD?money(s.ARS,'ARS'):'',s.USD?money(s.USD,'USD'):''].filter(Boolean).join(' + ');
 
 function sheet(m){
@@ -249,6 +267,9 @@ function draw(){
   const now=idx(today()),l=month(M),old=M===now?late():[],pend=l.filter(o=>!o.paid),done=l.filter(o=>o.paid),nm=MES[M%12];
   const s=add(M<now?l:pend.concat(old)),big=s.ARS||!s.USD;
   $('sum').textContent=big?money(s.ARS,'ARS'):money(s.USD,'USD');$('usd').textContent=big&&s.USD?'+ '+money(s.USD,'USD'):'';
+  const tg=tengo(),has=tg!==null;$('tengo').hidden=false;$('tsum').textContent=has?money(tg,'ARS'):'Poner monto';$('tsum').classList.toggle('set',!has);
+  $('par').style.setProperty('--n',Math.max(6,$('sum').textContent.length,has?$('tsum').textContent.length:0));
+  const q=Math.round((tg-s.ARS)*100)/100;$('left').hidden=!has||M!==now||!s.ARS;$('left').className=q<0?'red':'';$('left').textContent=q<0?`Te faltan ${money(-q,'ARS')} para pagar todo`:`Pagando todo te quedan ${money(q,'ARS')}`;
   $('lab').textContent=M<now?`Total de ${nm}`:M>now?`A pagar en ${nm}`:l.length&&!pend.length&&!old.length?`Todo pagado en ${nm}`:'Falta pagar este mes';
   $('out').textContent=M===now&&done.length?`Ya pagaste ${both(add(done))}`:M<now&&pend.length?`Quedó sin pagar ${both(add(pend))}`:'';
   const so=$('sort').value,ord=a=>so==='f'?a:[...a].sort((x,y)=>so==='m'?(y.it.cur==='USD')-(x.it.cur==='USD')||y.amount-x.amount:x.it.name.localeCompare(y.it.name,'es'));
@@ -515,6 +536,12 @@ F.onsubmit=e=>{
 $('del').onclick=()=>{const it=items.find(i=>i.id===edit.id);$('dlg').close();if(!it)return;const b=body(it);save(it.id,()=>col.doc(it.id).delete()).then(()=>toast(`${it.name} eliminado`,()=>quiet(save(it.id,()=>col.doc(it.id).set(b))))).catch(()=>{})};
 $('stop').onclick=()=>{const it=items.find(i=>i.id===edit.id),m=edit.m;$('dlg').close();if(!it)return;const was=it.end??null;save(it.id,()=>col.doc(it.id).update({end:ymk(m-1)})).then(()=>toast(`${it.name} ya no se repite`,()=>quiet(save(it.id,()=>col.doc(it.id).update({end:was}))))).catch(()=>{})};
 
+$('tengo').onclick=()=>{const v=tengo();$('tform').reset();$('terr').hidden=true;$('ta').value=v===null?'':Math.max(0,v).toLocaleString('es-AR',{maximumFractionDigits:2});$('tdlg').showModal();$('ta').focus();$('ta').select()};
+$('tclose').onclick=()=>$('tdlg').close();
+$('tform').onsubmit=e=>{
+  e.preventDefault();const a=parse($('ta').value);if(!(a>=0)){$('terr').hidden=false;$('ta').focus();return}
+  const d=today();$('tdlg').close();quiet(save('_plata',()=>col.doc('_plata').set({monto:a,desde:d,base:gastado(d)})));
+};
 $('rings').innerHTML='<i></i>'.repeat(12);
 $('add').onclick=()=>open_();$('sort').onchange=draw;$('all').onclick=()=>{sel=null;draw()};
 $('cal').onclick=e=>{const g=e.target.closest('[data-go]'),d=e.target.closest('[data-d]');if(g){go(+g.dataset.go);$('base').querySelector(`[data-go="${g.dataset.go}"]`)?.focus({preventScroll:true})}else if(d&&!flipping){sel=sel===d.dataset.d?null:d.dataset.d;draw();$('base').querySelector(`[data-d="${d.dataset.d}"]`)?.focus({preventScroll:true})}};
@@ -540,6 +567,7 @@ async function start(h){
   let asked=false;
   col.onSnapshot(s=>{
     items=s.docs.map(d=>({id:d.id,...d.data()})).filter(i=>/^\d{4}-\d\d-\d\d$/.test(i.date)&&typeof i.amount==='number');
+    const pl=s.docs.find(d=>d.id==='_plata')?.data();plata=typeof pl?.monto==='number'&&pl.desde?{base:0,...pl}:null;
     if(!s.metadata.fromCache){clearTimeout(slow);note()}
     if(s.metadata.fromCache&&s.empty&&!ready)return;
     const sm=s.docs.find(d=>d.id==='_mail');if(sm&&!sync_)seen_=sm.data().seen||{};
