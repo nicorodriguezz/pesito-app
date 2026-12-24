@@ -17,7 +17,7 @@ button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 main{max-width:460px;margin:auto;padding:18px 18px 120px}
-h1{font-size:17px;font-weight:600;text-align:center;margin:0 0 22px}
+h1{font-size:19px;font-weight:600;margin:0 0 22px;display:flex;align-items:center;justify-content:center;gap:9px}h1 svg{width:30px;height:30px;border-radius:8px}
 .total{text-align:center;margin-bottom:46px;min-height:104px}
 #sum{font-size:clamp(38px,12vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
 #usd{font-size:20px;font-weight:600}#lab,#out{color:var(--mut);font-size:15px}
@@ -103,14 +103,14 @@ dialog::backdrop{background:#0007}
 @media(min-width:900px){main{max-width:980px;display:grid;grid-template-columns:440px 1fr;column-gap:64px;align-content:start}h1,#note{grid-column:1/-1}.left{position:sticky;top:20px;align-self:start}.top{margin-top:4px}}
 </style></head><body>
 <main>
-<h1>Pesito</h1>
+<h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#0F7B5F"/><g transform="translate(256 262) scale(1.58)"><circle r="100" fill="#E9A21B"/><circle r="100" cy="-7" fill="#FFC93C"/><circle r="80" cy="-7" fill="none" stroke="#E9A21B" stroke-width="7"/><g fill="none" stroke="#4A2C0A" stroke-width="11" stroke-linecap="round"><path d="M-30 14Q0 44 30 14"/></g><circle cx="-30" cy="-20" r="10" fill="#4A2C0A"/><circle cx="30" cy="-20" r="10" fill="#4A2C0A"/></g></svg>Pesito</h1>
 <p id="note" role="status" hidden></p>
 <div class="left">
 <div class="total" aria-live="polite"><div id="sum">…</div><div id="usd"></div><div id="lab">Cargando tus datos</div><div id="out"></div></div>
 <button id="mail" hidden></button>
 <div class="cal" id="cal"><div id="base"></div><div class="rings" id="rings"></div></div>
 </div>
-<section id="right"><div class="top"><h2 id="lt">Próximos</h2><button class="pill" id="all" hidden>Ver todo el mes</button><select class="pill" id="sort" aria-label="Ordenar"><option value="f">Por fecha</option><option value="m">Por monto</option><option value="n">Por nombre</option></select></div><div id="list"></div><div id="resp"><p>Tus datos se guardan solo en este teléfono. Guardá una copia cada tanto por si lo cambiás o se pierde.</p><div class="chips"><button id="bsave">Guardar copia</button><button id="brest">Restaurar copia</button></div><p id="bmsg" role="status" style="margin-top:10px"></p><input type="file" id="bfile" accept=".json,application/json" hidden></div></section>
+<section id="right"><div class="top"><h2 id="lt">Próximos</h2><button class="pill" id="all" hidden>Ver todo el mes</button><select class="pill" id="sort" aria-label="Ordenar"><option value="f">Por fecha</option><option value="m">Por monto</option><option value="n">Por nombre</option></select></div><div id="list"></div><div id="resp"><p>Todo se guarda solo en este teléfono. Para pasar tus datos a otro, guardá una copia y restaurala allá.</p><div class="chips"><button id="bsave">Guardar copia</button><button id="brest">Restaurar copia</button></div><p id="bmsg" role="status" style="margin-top:10px"></p><input type="file" id="bfile" accept=".json,application/json" hidden></div></section>
 </main>
 <div id="fab"><button id="imp" disabled>Importar</button><button id="add" disabled>Agregar</button></div>
 <div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
@@ -143,8 +143,13 @@ dialog::backdrop{background:#0007}
 // Guardado en el propio teléfono, con la misma interfaz que usa la app
 {
 const KEY='gastos-v1';let subs=[];
+// Segunda copia automática, en otro lugar del teléfono (IndexedDB)
+const idb=(modo,f)=>new Promise((ok,no)=>{const q=indexedDB.open('pesito-copia',1);q.onupgradeneeded=()=>q.result.createObjectStore('c');q.onerror=()=>no(q.error);
+  q.onsuccess=()=>{const b=q.result,t=b.transaction('c',modo),r=f(t.objectStore('c'));t.oncomplete=()=>{b.close();ok(r.result)};t.onerror=t.onabort=()=>{b.close();no(t.error)}}});
+const copiar=d=>idb('readwrite',s=>s.put(d,'ultima')).catch(()=>{});
+const sano=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));return!!d&&typeof d==='object'}catch{return false}};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
-const put=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{throw{code:'quota_exceeded'}}};
+const put=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{throw{code:'quota_exceeded'}}copiar(d)};
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]||{},b[k]):b[k];return o};
 const fire=()=>{const d=load(),k=Object.keys(d).sort();subs.forEach(f=>f({docs:k.map(id=>({id,data:()=>d[id]})),empty:!k.length,metadata:{fromCache:false}}))};
 const doc=(id=Date.now().toString(36)+Math.random().toString(36).slice(2,8))=>({id,
@@ -155,8 +160,17 @@ const db={collection:()=>({doc,onSnapshot:f=>{subs.push(f);setTimeout(fire)}})};
 window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>'yo'}:null};
 addEventListener('storage',e=>{if(e.key===KEY)fire()});
 window.respaldo={load,restore:d=>{put(merge(load(),d));fire()}};
+if(sano())copiar(load());
+else idb('readonly',s=>s.get('ultima')).then(d=>{if(d){put(merge(d,load()));fire()}}).catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker'in navigator){
+  // Busca versiones nuevas al abrir y al volver a la app; recarga solo si no hay nada a medio cargar
+  const sw=navigator.serviceWorker;let habia=!!sw.controller,nueva=false;
+  const recargar=()=>{if(nueva&&!document.querySelector('dialog[open]')){nueva=false;location.reload()}};
+  sw.addEventListener('controllerchange',()=>{if(habia){nueva=true;recargar()}habia=true});
+  addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){recargar();sw.getRegistration().then(r=>r?.update()).catch(()=>{})}});
+}
 }
 </script>
 <script>
