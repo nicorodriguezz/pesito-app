@@ -1,4 +1,4 @@
-const C='gastos-5d8e98b6',F=['./','index.html','inter.woff2','xlsx.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='gastos-49c7398d',F=['./','index.html','inter.woff2','xlsx.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gastos-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
