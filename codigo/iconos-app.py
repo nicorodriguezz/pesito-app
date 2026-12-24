@@ -1,0 +1,10 @@
+import re,json,sys
+P=sys.argv[1]; import glob
+L=glob.glob(P+'/lucide*/package/icons')[0]; S=glob.glob(P+'/simple-icons*/package/icons')[0]
+lu={}
+for n in "house zap shopping-cart utensils car heart-pulse credit-card repeat landmark graduation-cap ticket package".split():
+    t=open(f'{L}/{n}.svg').read(); lu[n]=re.sub(r'\s+',' ',re.search(r'<svg[^>]*>(.*)</svg>',t,re.S)[1]).strip()
+B=[("youtube music","#f00","#fff","youtubemusic"),("youtube","#fff","#f00","youtube"),("spotify","#121212","#1ed760","spotify"),("netflix","#121212","#e50914","netflix"),("google( one| drive)?","#fff","#4285f4","google"),("icloud","#fff","#3693f3","icloud"),("apple music","#fa243c","#fff","applemusic"),("apple tv","#121212","#fff","appletv"),("apple","#121212","#fff","apple"),("(hbo )?max","#002be7","#fff","max"),("hbo","#121212","#fff","hbo"),("prime video","#1f2e3e","#fff","primevideo"),("amazon( prime)?","#00a8e1","#fff","amazonprime"),("paramount","#0064ff","#fff","paramountplus"),("crunchyroll","#f47521","#fff","crunchyroll"),("twitch","#9146ff","#fff","twitch"),("notion","#fff","#121212","notion"),("figma","#1e1e1e","#f24e1e","figma"),("dropbox","#0061ff","#fff","dropbox"),("github","#181717","#fff","github"),("chatgpt|openai","#121212","#fff","openai"),("claude","#d97757","#fff","claude"),("adobe|photoshop","#f00","#fff","adobe"),("canva","#00a7b5","#fff","canva"),("playstation|ps plus","#0070d1","#fff","playstation"),("steam","#171a21","#fff","steam"),("nintendo","#e60012","#fff","nintendo"),("mercado ?pago","#009ee3","#fff","mercadopago"),("uber","#121212","#fff","uber"),("visa","#1a1f71","#fff","visa"),("mastercard","#1d1d1f","#ff8a1f","mastercard"),("amex|american express","#006fcf","#fff","americanexpress"),("linkedin","#0a66c2","#fff","linkedin"),("duolingo","#58cc02","#fff","duolingo"),("movistar","#019df4","#fff","movistar"),("airbnb","#ff5a5f","#fff","airbnb")]
+si=[[r,b,f,re.search(r' d="([^"]+)"',open(f'{S}/{n}.svg').read())[1]] for r,b,f,n in B]
+h=open('app.html').read().replace('/*LU*/',json.dumps(lu)).replace('/*SI*/',json.dumps(si))
+open('base.html','w').write(h); print(len(h))
