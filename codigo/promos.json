@@ -1,0 +1,581 @@
+{
+"revisado": "2026-12-25",
+"fuentes": {
+"I": [
+"Infobae",
+"https://www.infobae.com/economia/2026/12/01/cuenta-dni-todos-los-beneficios-de-diciembre-2026/"
+],
+"E": [
+"El Destape",
+"https://www.eldestapeweb.com/sociedad/dias-descuentos-promociones-tope-ahorrar-supermercados-cuenta-dni-20261217111002"
+],
+"S": [
+"Calcular Sueldo",
+"https://calcularsueldo.com.ar/finanzas/16804/promociones-dia-diciembre-2026.html"
+]
+},
+"promos": [
+{
+"m": "Cuenta DNI",
+"l": "Comercios de barrio",
+"p": 20,
+"d": [
+1,
+2,
+3,
+4,
+5
+],
+"t": 6000,
+"c": "semana",
+"min": null,
+"como": "Con dinero en cuenta, solo en locales adheridos",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Ferias y mercados bonaerenses",
+"p": 40,
+"d": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"t": 6000,
+"c": "semana",
+"min": null,
+"como": "",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Comercios universitarios",
+"p": 40,
+"d": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"t": 6000,
+"c": "semana",
+"min": null,
+"como": "",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Gastronomía",
+"p": 25,
+"d": [
+0,
+6
+],
+"t": 8000,
+"c": "semana",
+"min": null,
+"como": "En locales adheridos",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "YPF Full",
+"p": 25,
+"d": [
+0,
+6
+],
+"t": 8000,
+"c": "semana",
+"min": null,
+"como": "",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Veterinarias y pet shops",
+"p": 30,
+"d": [
+6
+],
+"t": 8000,
+"c": "semana",
+"min": null,
+"como": "",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Librerías de texto",
+"p": 10,
+"d": [
+1,
+2
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Farmacias y perfumerías",
+"p": 10,
+"d": [
+3,
+4
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Havanna, Antares, Lucciano’s y otras marcas",
+"p": 30,
+"d": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"t": 15000,
+"c": "mes",
+"min": null,
+"como": "",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Subte y colectivos habilitados",
+"p": 50,
+"d": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+],
+"t": 8000,
+"c": "mes",
+"min": null,
+"como": "Con “Pagar viaje con QR”",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "I"
+},
+{
+"m": "Cuenta DNI",
+"l": "Día",
+"p": 10,
+"d": [
+1
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "Con dinero en cuenta",
+"vio": [
+"2026-10",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Visa crédito Banco Provincia",
+"l": "Día",
+"p": 20,
+"d": [
+1
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "Pagando con NFC desde la app Cuenta DNI",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Cuenta DNI",
+"l": "Nini Mayorista",
+"p": 15,
+"d": [
+2
+],
+"t": 20000,
+"c": "semana",
+"min": null,
+"como": "Con dinero en cuenta",
+"vio": [
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Cuenta DNI",
+"l": "Súper del interior bonaerense",
+"p": 15,
+"d": [
+2,
+3
+],
+"t": 6000,
+"c": "semana",
+"min": 30000,
+"como": "Con dinero en cuenta: 5mentarios, La Amistad, Nodo, Super 8 y otros",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Cuenta DNI",
+"l": "Carrefour",
+"p": 10,
+"d": [
+3
+],
+"t": null,
+"c": null,
+"min": 15000,
+"como": "Con dinero en cuenta",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Cuenta DNI",
+"l": "La Anónima",
+"p": 10,
+"d": [
+3
+],
+"t": 5000,
+"c": "semana",
+"min": 25000,
+"como": "Con dinero en cuenta",
+"vio": [
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Cuenta DNI",
+"l": "Josimar",
+"p": 10,
+"d": [
+3
+],
+"t": 6000,
+"c": "semana",
+"min": null,
+"como": "Con dinero en cuenta",
+"vio": [
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Cuenta DNI",
+"l": "Chango Más",
+"p": 20,
+"d": [
+4
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "Con dinero en cuenta",
+"vio": [
+"2026-10",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Visa crédito Banco Provincia",
+"l": "Chango Más",
+"p": 20,
+"d": [
+4
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "Pagando con NFC desde la app Cuenta DNI",
+"vio": [
+"2026-10",
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Visa débito Banco Provincia",
+"l": "Coto",
+"p": 20,
+"d": [
+4
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "Pagando con NFC desde la app Cuenta DNI",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Cuenta DNI",
+"l": "Cooperativa Obrera",
+"p": 15,
+"d": [
+5,
+6
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "Con dinero en cuenta, en Lobos y La Plata",
+"vio": [
+"2026-11",
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "E"
+},
+{
+"m": "Banco Ciudad",
+"l": "Día",
+"p": 15,
+"d": [
+1,
+4
+],
+"t": null,
+"c": null,
+"min": null,
+"como": "Solo en la Ciudad de Buenos Aires",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "S"
+},
+{
+"m": "Banco Columbia",
+"l": "Día",
+"p": 20,
+"d": [
+1,
+5
+],
+"t": 10000,
+"c": "compra",
+"min": null,
+"como": "Con tarjeta de crédito",
+"vio": [
+"2026-12"
+],
+"hasta": "2027-03-31",
+"f": "S"
+},
+{
+"m": "Naranja X",
+"l": "Día",
+"p": 20,
+"d": [
+2
+],
+"t": 3000,
+"c": "semana",
+"min": null,
+"como": "Plan inicial. Con los otros planes sube a 25% o 30%",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "S"
+},
+{
+"m": "Banco del Sol",
+"l": "Día",
+"p": 25,
+"d": [
+2
+],
+"t": 10000,
+"c": "mes",
+"min": null,
+"como": "Con tarjeta de débito",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "S"
+},
+{
+"m": "Credicoop",
+"l": "Día",
+"p": 25,
+"d": [
+3
+],
+"t": 15000,
+"c": "semana",
+"min": null,
+"como": "Con Cabal, desde la app del banco o MODO",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "S"
+},
+{
+"m": "Mercado Pago",
+"l": "Día",
+"p": 10,
+"d": [
+3
+],
+"t": null,
+"c": null,
+"min": 20000,
+"como": "Con dinero en cuenta. No son todos los miércoles: fijate en la app",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "S"
+},
+{
+"m": "Personal Pay",
+"l": "Día",
+"p": 15,
+"d": [
+4
+],
+"t": null,
+"c": null,
+"min": 20000,
+"como": "Con la Visa de Personal Pay",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "S"
+},
+{
+"m": "MODO",
+"l": "Día",
+"p": 20,
+"d": [
+5,
+6
+],
+"t": 20000,
+"c": "mes",
+"min": 35000,
+"como": "Con bancos adheridos, tope por banco",
+"vio": [
+"2026-12"
+],
+"hasta": "2026-12-31",
+"f": "S"
+}
+]
+}
