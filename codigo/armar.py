@@ -9,6 +9,8 @@ h,n=re.subn(r'<link rel="stylesheet" href="https://fonts[^>]*>','''<link rel="ma
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111112" media="(prefers-color-scheme:dark)">''',h); assert n==1
 r('<style>\n','<style>\n@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}\n')
 r('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','xlsx.js')
+r('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','pdf.worker.js')
+r('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdf.js')
 r('<!--DATOS-->','<h3>Tus datos</h3><button class="op" id="bxls">Exportar a Excel<small>Todo lo cargado hasta este mes</small></button><button class="op" id="bsave">Guardar copia<small>Para pasar tus datos a otro teléfono</small></button><button class="op" id="brest">Restaurar copia<small>Trae los datos de una copia guardada</small></button><p id="bmsg" role="status" class="hint" style="margin-top:8px"></p><input type="file" id="bfile" accept=".json,application/json" hidden>')
 i=h.index('<script>\n{\n// Íconos'); h=h[:i]+'<script>\n'+open('local.js').read()+'</script>\n'+h[i:]
 r('</body>',open('extra.js').read()+'</body>')
