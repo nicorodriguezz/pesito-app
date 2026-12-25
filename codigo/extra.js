@@ -1,5 +1,7 @@
 <script>
 {
+// Archivo que llegó con "Compartir"
+if(location.search==='?compartido'&&window.caches){history.replaceState(null,'','./');caches.open('compartido').then(async c=>{const r=await c.match('archivo');if(!r)return;await c.delete('archivo');const f=await r.blob(),i=setInterval(()=>{const b=document.getElementById('imp');if(b.disabled)return;clearInterval(i);b.click();window.recibir(f)},100)}).catch(()=>{})}
 const $=i=>document.getElementById(i),say=t=>{$('bmsg').textContent=t};
 const hoy=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const entregar=async(f,ok)=>{

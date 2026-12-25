@@ -17,6 +17,7 @@ const doc=(id=Date.now().toString(36)+Math.random().toString(36).slice(2,8))=>({
 const db={collection:()=>({doc,onSnapshot:f=>{subs.push(f);setTimeout(fire)}})};
 window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>'yo'}:null};
 addEventListener('storage',e=>{if(e.key===KEY)fire()});
+window.archivos={put:(id,f)=>idb('readwrite',s=>s.put(f,'pdf:'+id)).then(()=>id),get:id=>idb('readonly',s=>s.get('pdf:'+id)).then(async f=>{if(!f)throw 0;return new Uint8Array(await f.arrayBuffer())}),del:id=>idb('readwrite',s=>s.delete('pdf:'+id))};
 window.respaldo={load,restore:d=>{put(merge(load(),d));fire()}};
 if(sano())copiar(load());
 else idb('readonly',s=>s.get('ultima')).then(d=>{if(d){put(merge(d,load()));fire()}}).catch(()=>{});

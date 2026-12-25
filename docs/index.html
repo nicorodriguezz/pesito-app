@@ -138,6 +138,8 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 .op{display:block;width:100%;text-align:left;min-height:56px;font-weight:500}.op small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 [data-fondo=no] #lluvia{display:none}
 #lluvia{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.f .ran{-webkit-appearance:auto;appearance:auto;accent-color:var(--ink);height:44px;margin:0;padding:0;border:0;background:none}.con .cifra{font-size:28px;font-weight:600;letter-spacing:-.03em;color:var(--ink);display:block;line-height:1.25}
+.pag{display:block;width:100%;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px;background:#fff}#wb img{display:block;width:min(100%,46dvh);margin:16px auto;border-radius:22px;border:1px solid var(--line)}
 </style></head><body>
 <canvas id="lluvia" aria-hidden="true"></canvas>
 <main>
@@ -176,7 +178,7 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 </form></dialog>
 
 <dialog id="mdlg" aria-labelledby="mt"><div class="dh"><h2 id="mt">Opciones</h2><button type="button" class="nav" id="mclose" aria-label="Cerrar">✕</button></div>
-<div style="margin-top:14px"><button class="op" id="oan">Análisis<small>Tablas mes por mes, aumentos y consejos</small></button><button class="op" id="opu">¿Me lo puedo comprar?<small>Horas de tu trabajo, contado o cuotas</small></button><button class="op" id="oci">Cierre del mes<small>Tres datos y una idea para el que viene</small></button><button class="op" id="ore">Reintegros<small id="ores">Qué te devuelven hoy tus tarjetas</small></button><button class="op" id="ome">Meta de ahorro<small id="omes">Cuánto querés guardar por mes</small></button><button class="op" id="oca">Categorías<small>Agregá las tuyas con un emoji</small></button></div>
+<div style="margin-top:14px"><button class="op" id="oan">Análisis<small>Tablas mes por mes, aumentos y consejos</small></button><button class="op" id="opu">¿Me lo puedo comprar?<small>Horas de tu trabajo, contado o cuotas</small></button><button class="op" id="oci">Cierre del mes<small>Tres datos y una idea para el que viene</small></button><button class="op" id="ore">Reintegros<small id="ores">Qué te devuelven hoy tus tarjetas</small></button><button class="op" id="ors">Resúmenes<small id="orss">Tus PDF y a dónde se fue la plata</small></button><button class="op" id="oyr">Tu año<small>Para mirar y compartir, sin montos</small></button><button class="op" id="ome">Meta de ahorro<small id="omes">Cuánto querés guardar por mes</small></button><button class="op" id="oca">Categorías<small>Agregá las tuyas con un emoji</small></button></div>
 <h3 id="mcol">Color</h3><div class="seg tres" role="radiogroup" aria-labelledby="mcol"><label><input type="radio" name="tema" value="oscuro">Oscuro</label><label><input type="radio" name="tema" value="claro">Claro</label><label><input type="radio" name="tema" value="auto">Celular</label></div>
 <h3>Pantalla</h3>
 <label class="sw"><span>Ocultar montos<small>Por si alguien está mirando</small></span><input type="checkbox" id="ooc"></label>
@@ -197,6 +199,14 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 <label class="f">Horas que trabajás por semana<input id="ph" inputmode="decimal" maxlength="4" autocomplete="off" placeholder="40"></label><div id="pres" aria-live="polite"></div></dialog>
 
 <dialog id="xdlg" aria-labelledby="xdlgt"><div class="dh"><h2 id="xdlgt">Cierre del mes</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="xb"></div></dialog>
+
+<dialog id="ldlg" aria-labelledby="ldlgt"><div class="dh"><h2 id="ldlgt">Resúmenes</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="lb"></div></dialog>
+
+<dialog id="ydlg" class="full" aria-labelledby="ydlgt"><div class="dh"><h2 id="ydlgt">Resumen</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="yb"></div></dialog>
+
+<dialog id="zdlg" class="full" aria-labelledby="zdlgt"><div class="dh"><h2 id="zdlgt">PDF</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="zb"></div></dialog>
+
+<dialog id="wdlg" class="full" aria-labelledby="wdlgt"><div class="dh"><h2 id="wdlgt">Tu año</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div><div id="wb"></div></dialog>
 
 <dialog id="bdlg" class="full" aria-labelledby="bdlgt"><div class="dh"><h2 id="bdlgt">Reintegros</h2><button type="button" class="nav" data-x aria-label="Cerrar">✕</button></div>
 <div class="sem" id="bdias"></div><div id="blis" aria-live="polite"></div>
@@ -227,9 +237,9 @@ main{position:relative}#menu{position:absolute;left:8px;top:14px;width:44px;heig
 <details class="guia" id="guia"><summary>¿Cómo consigo el archivo?</summary><details class="guia" name="guia"><summary>Tarjeta de crédito</summary><ol><li>Entrá a la app o la web de tu banco.</li><li>Abrí <b>Tarjetas</b> y después <b>Resúmenes</b>.</li><li>Bajá el último en <b>PDF</b> y elegilo acá.</li><li>¿No tenés espacio? Abrilo, seleccioná todo el texto, copialo y pegalo abajo.</li></ol><p>Carga cada compra con el vencimiento de la tarjeta, y las cuotas que te faltan.</p></details><details class="guia" name="guia"><summary>Mercado Pago</summary><ol><li>Entrá a mercadopago.com.ar, mejor desde una computadora.</li><li>Buscá <b>Tu dinero</b> o <b>Reportes</b> y elegí <b>Resumen de cuenta</b>.</li><li>Elegí el mes y tocá <b>Generar</b>.</li><li>Descargalo en <b>Excel, CSV o PDF</b>.</li><li>Volvé acá y elegí ese archivo.</li></ol></details><details class="guia" name="guia"><summary>Banco Provincia</summary><ol><li>Entrá a Banca Internet Provincia (BIP).</li><li>Abrí <b>Cuentas</b> y después <b>Extractos Electrónicos</b>.</li><li>Tocá la lupa de tu cuenta y después la impresora.</li><li>Elegí <b>CSV</b> y subilo acá.</li></ol></details><details class="guia" name="guia"><summary>Banco Nación</summary><ol><li>Entrá al Home Banking.</li><li>Abrí <b>Cuentas</b>, los movimientos, y elegí las fechas.</li><li>Si aparece exportar, elegí <b>Excel o CSV</b>.</li></ol><p>Si solo te da PDF, también sirve.</p></details><details class="guia" name="guia"><summary>Galicia, Santander y BBVA</summary><ol><li>Entrá al home banking.</li><li>Abrí <b>Cuentas</b> y después los resúmenes o extractos.</li><li>Bajalo en <b>PDF</b> y elegilo acá, o copiá el texto y pegalo abajo.</li></ol></details><details class="guia" name="guia"><summary>Otro banco o billetera</summary><ol><li>Buscá <b>Movimientos</b> o <b>Resúmenes</b>.</li><li>Elegí las fechas y buscá <b>Descargar</b> o <b>Exportar</b>.</li><li>Elegí <b>Excel o CSV</b>. Si no está, copiá la tabla y pegala abajo.</li></ol></details><p>Los nombres de los botones pueden cambiar un poco según la versión.</p></details>
 <label class="f">Archivo<input type="file" id="ifile" accept=".pdf,application/pdf,.csv,.txt,.tsv,.xls,.xlsx"></label>
 <div id="pww" hidden><label class="f">El PDF tiene clave<input type="password" id="ipw" autocomplete="off" placeholder="Suele ser tu DNI"></label><button type="button" class="pill" id="ipwb" style="margin-bottom:12px">Abrir</button></div>
-<label class="f">O pegá acá el PDF, o el texto copiado del resumen<textarea id="itext" placeholder="Mantené apretado y elegí Pegar"></textarea></label>
-<button class="go" id="iread">Leer lo pegado</button></div>
-<div id="i2" hidden><p class="hint" id="isum" style="margin-top:8px"></p><label class="f" id="tvw" hidden>Vencimiento de la tarjeta<input type="date" id="tv"></label><div id="ilist"></div><button class="go" id="isave" style="margin-top:12px"></button><button class="del" id="iback" style="color:var(--ink)">Elegir otro archivo</button></div>
+<label class="f">O pegá el texto del resumen<textarea id="itext" placeholder="Mantené apretado y elegí Pegar"></textarea></label>
+<button type="button" class="pill" id="ipeg" style="margin-bottom:12px;padding:0 6px 0 18px">Pegar lo que copié</button><button class="go" id="iread">Leer lo pegado</button></div>
+<div id="i2" hidden><p class="hint" id="isum" style="margin-top:8px"></p><label class="f" id="tvw" hidden>Vencimiento de la tarjeta<input type="date" id="tv"></label><label class="sw" id="tpw" hidden><span>Ya pagué este resumen</span><input type="checkbox" id="tp"></label><div id="ilist"></div><button class="go" id="isave" style="margin-top:12px"></button><button class="del" id="iback" style="color:var(--ink)">Elegir otro archivo</button></div>
 <p id="ierr" role="alert" style="color:var(--red)" hidden></p></dialog>
 
 <script>
@@ -252,6 +262,7 @@ const doc=(id=Date.now().toString(36)+Math.random().toString(36).slice(2,8))=>({
 const db={collection:()=>({doc,onSnapshot:f=>{subs.push(f);setTimeout(fire)}})};
 window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>'yo'}:null};
 addEventListener('storage',e=>{if(e.key===KEY)fire()});
+window.archivos={put:(id,f)=>idb('readwrite',s=>s.put(f,'pdf:'+id)).then(()=>id),get:id=>idb('readonly',s=>s.get('pdf:'+id)).then(async f=>{if(!f)throw 0;return new Uint8Array(await f.arrayBuffer())}),del:id=>idb('readwrite',s=>s.delete('pdf:'+id))};
 window.respaldo={load,restore:d=>{put(merge(load(),d));fire()}};
 if(sano())copiar(load());
 else idb('readonly',s=>s.get('ultima')).then(d=>{if(d){put(merge(d,load()));fire()}}).catch(()=>{});
@@ -323,7 +334,7 @@ let plata=null;
 function gastado(desde){
   let s=0;const T=today();
   for(const it of items){if(it.cur==='USD')continue;
-    if(it.kind==='g'){if(it.date>=desde&&it.date<=T)s+=it.amount}
+    if(it.kind==='g'){if((it.imp?it.date>desde:it.date>=desde)&&it.date<=T)s+=it.amount}
     else for(const k in it.paid||{})if(it.paid[k]>=desde)if(it.kind!=='i')s+=amountOf(it,k);else if(days(k==='once'?it.date:k+it.date.slice(7),desde)<=5)s-=amountOf(it,k)}
   return s;
 }
@@ -448,7 +459,7 @@ const quiet=p=>p.catch(()=>{});
 function pay(id,key,on){return quiet(save(id,()=>col.doc(id).update({paid:{[key]:on?today():null}})))}
 
 // Importar resúmenes
-const RULES=[['sup',/carrefour|coto|jumbo|disco|\bdia\b|vea|chango ?mas|makro|vital|supermerc|almacen|verduler|carnicer|\bchino\b/],['del',/rappi|pedidos ?ya|delivery/],['hor',/kiosc|starbucks|\bcafe|golosin|cigarr|tabaqu|havanna|panaderia|heladeria/],['com',/mc ?donald|burger|mostaza|resto|pizz|\bbar\b|parrilla|rotiser/],['rop',/zara|dexter|\bropa\b|zapat|indumentaria|calzado/],['hij',/pañal|panal|jugueter|niñera|ninera|pediatr/],['tra',/uber|cabify|didi|\bsube\b|ypf|shell|axion|puma|peaje|autopista|estacionamiento|nafta/],['serv',/edenor|edesur|epec|edelap|metrogas|naturgy|camuzzi|ecogas|litoral gas|aysa|\bluz\b|\bgas\b|\bagua\b|internet|fibertel|flow|personal|movistar|claro|telecentro|telecom|iplan|celular/],['sal',/farma|medic|osde|swiss|galeno|clinica|hospital|gimnasio|sportclub|megatlon/],['imp',/\bafip\b|\barca\b|\barba\b|\bagip\b|\brentas\b|monotributo|impuesto|\biva\b|sircreb|ingresos brutos|percepci/],['edu',/universidad|colegio|escuela|instituto|curso|libreria/],['casa',/alquiler|expensas|easy|sodimac|ferreter/],['oci',/cine|hoyts|teatro|ticketek|entrada|steam|playstation/],['tar',/tarjeta|visa|mastercard|amex/]];
+const RULES=[['sup',/carrefour|coto|jumbo|disco|\bdia\b|vea|chango ?mas|makro|vital|supermerc|almacen|verduler|carnicer|\bchino\b/],['del',/rappi|pedidos ?ya|delivery/],['hor',/kios|helado|starbucks|\bcafe|golosin|cigarr|tabaqu|havanna|panaderia|heladeria/],['com',/mc ?donald|burger|mostaza|resto|pizz|\bbar\b|parrilla|rotiser/],['rop',/zara|dexter|\bropa\b|zapat|indumentaria|calzado/],['hij',/pañal|panal|jugueter|niñera|ninera|pediatr/],['tra',/uber|cabify|didi|\bsube\b|ypf|shell|axion|puma|peaje|autopista|estacionamiento|nafta/],['serv',/edenor|edesur|epec|edelap|metrogas|naturgy|camuzzi|ecogas|litoral gas|aysa|\bluz\b|\bgas\b|\bagua\b|internet|fibertel|flow|personal|movistar|claro|telecentro|telecom|iplan|celular/],['sal',/farma|medic|osde|swiss|galeno|clinica|hospital|gimnasio|sportclub|megatlon/],['imp',/percepcion|exterior|\bafip\b|\barca\b|\barba\b|\bagip\b|\brentas\b|monotributo|impuesto|\biva\b|sircreb|ingresos brutos|percepci/],['edu',/universidad|colegio|escuela|instituto|curso|libreria/],['casa',/alquiler|expensas|easy|sodimac|ferreter/],['oci',/cine|hoyts|teatro|ticketek|entrada|steam|playstation/],['tar',/creditos? de|prestamo|intereses por|tarjeta|visa|mastercard|amex/]];
 const plain=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const guess=n=>{const p=plain(n);return RULES.find(r=>r[1].test(p))?.[0]||(icon({name:n,cat:'otr'}).includes('stroke-width')?'otr':'sus')};
 const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return'i'+(a>>>0).toString(36)+(b>>>0).toString(36)};
@@ -487,17 +498,19 @@ function readRows(rows){
   const n={};return out.map(o=>{const a=Math.abs(o.a),k=[o.date,plain(o.name),a,o.cur].join('|');n[k]=(n[k]||0)+1;return{...o,a,h:hash(k+'|'+n[k])}});
 }
 // ---- PDF y texto pegado. Un renglón es {t: texto, x: posición horizontal de cada carácter (solo en PDF)}
-const lib=(l,g)=>window[g]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=l;s.onload=ok;s.onerror=()=>no('red');document.head.append(s)});
+const una=(l,g)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=l;s.onload=()=>window[g]?ok():no('red');s.onerror=()=>no('red');document.head.append(s)});
+const lib=async(l,cdn,g)=>{if(!window[g])try{await una(l,g)}catch{await una(cdn,g)}};
+const conPdf=async()=>{await lib('pdf.worker.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','pdfjsWorker');await lib('pdf.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib')};
 async function leerPdf(buf,clave){
   // Con el "worker" cargado como script común, el PDF se lee en la misma página y no sale del teléfono
-  await lib('pdf.worker.js','pdfjsWorker');await lib('pdf.js','pdfjsLib');
+  await conPdf();
   const d=await pdfjsLib.getDocument({data:buf.slice(),password:clave||undefined,isEvalSupported:false}).promise,out=[];
   for(let n=1;n<=d.numPages;n++){
     const c=await(await d.getPage(n)).getTextContent(),L=[];
     for(const i of c.items){if(!i.str.trim())continue;const y=i.transform[5],l=L.find(l=>Math.abs(l.y-y)<3);(l||(L.push({y,i:[]}),L[L.length-1])).i.push(i)}
     for(const l of L.sort((a,b)=>b.y-a.y)){let s='',x=[],fin=null;
       for(const i of l.i.sort((a,b)=>a.transform[4]-b.transform[4])){const x0=i.transform[4],w=i.width/(i.str.length||1);if(fin!==null&&x0-fin>1){const g=x0-fin>8?'  ':' ';s+=g;for(const _ of g)x.push(fin)}for(let k=0;k<i.str.length;k++)x.push(x0+w*(k+1));s+=i.str;fin=x0+i.width}
-      out.push({t:s,x})}
+      out.push({t:s,x,y:l.y,p:n,x0:l.i[0].transform[4]})}
   }
   d.destroy();return out;
 }
@@ -507,6 +520,9 @@ const fch=s=>{const m=RF.exec(s);if(!m)return null;const o=/\d/.test(m[2])?+m[2]
 const TARJ=/pago minimo|limite de (compra|financiacion|credito)|cierre actual|vencimiento actual|resumen de (tu |la )?(tarjeta|cuenta (visa|mastercard|american))/;
 // El texto copiado de un PDF suele venir con cada columna en un renglón: se junta desde la fecha hasta el importe
 function juntar(L){const out=[];let a=null;for(const l of L){if(fch(l.t)){if(a)out.push(a);a={t:l.t,x:[]}}else if(a)a.t+=' '+l.t;else{out.push(l);continue}if(a.t.match(RIMP)||a.t.length>160){out.push(a);a=null}}if(a)out.push(a);return out}
+// Nombres como los conoce la gente, no como los escribe el banco
+const ALIAS=[[/rappi/,'Rappi'],[/netflix/,'Netflix'],[/spotify/,'Spotify'],[/xbox/,'Xbox Game Pass'],[/^microsoft/,'Microsoft'],[/mercado ?libre|^meli$/,'Mercado Libre'],[/^uber$/,'Uber'],[/cabify/,'Cabify'],[/pedidos ?ya/,'PedidosYa'],[/farmacity/,'Farmacity'],[/financ de saldo/,'Financiación de saldo'],[/plan v\b/,'Plan V'],[/interes/,'Intereses por financiar'],[/5617/,'Percepción por gastos en dólares'],[/4240/,'IVA de servicios del exterior'],[/iibb/,'Percepción de Ingresos Brutos'],[/^db\.? iva|\bdb iva/,'IVA de los intereses']];
+const nombre=(d,p)=>{const q=plain(d),a=ALIAS.find(([r])=>r.test(q)||/interes|5617|4240|iibb|db iva/.test(r.source)&&r.test(p));if(a){const f=a[1]==='PedidosYa'&&q.replace(/pedidos ?ya\W*/,'').trim();return f?`PedidosYa ${cap(f)}`.slice(0,60):a[1]}return d.replace(/(\.com)\s+\S+$/i,'$1').slice(0,60)};
 function resumen(L){
   const T=L.map(l=>l.t).join('\n'),P=plain(T);if(!TARJ.test(P))return null;
   const cerca=re=>{for(let i=0;i<L.length;i++)if(re.test(plain(L[i].t))){for(const s of[L[i].t,...L.slice(i+1,i+4).map(l=>l.t)]){const f=[...s.matchAll(new RegExp(RF.source.slice(4),'gi'))].map(m=>fch(m[0])?.f).filter(Boolean);if(f.length)return{f,s}}}return null};
@@ -514,72 +530,107 @@ function resumen(L){
   let v=cerca(/vencimiento actual|fecha de vencimiento|vto\.? actual|vence el/)||cerca(/^\W*(vencimiento|vto)(?!.*(anterior|prox))/),vto=v?[...v.f].sort((a,b)=>a<b?-1:1)[/cierre/.test(plain(v.s))||v.f.length>1&&!/prox/.test(P.split('\n').find(s=>/vencimiento actual/.test(s))||'')?v.f.length-1:0]:'';
   const hu=L.find(l=>l.x.length&&/dolares|u\$s|usd/.test(plain(l.t))&&/pesos|\$/.test(plain(l.t))&&!/\d,\d\d/.test(l.t)),px=(l,re)=>{const m=re.exec(plain(l.t));return m?l.x[m.index+m[0].length-1]:null},xU=hu?px(hu,/dolares|u\$s|usd/):null,xP=hu?px(hu,/pesos/):null;
   const marca=/american express|\bamex\b/.test(P)?'American Express':/master ?card/.test(P)&&!/\bvisa\b/.test(P)?'Mastercard':/\bvisa\b/.test(P)?'Visa':/master ?card/.test(P)?'Mastercard':/\bcabal\b/.test(P)?'Cabal':/naranja/.test(P)?'Naranja X':'Tarjeta';
-  const out=[];let ym=null,dev=0;
+  const out=[],devs=[],pagos=[];let ym=null,dev=0;
   for(const l of L.some(l=>l.x.length)?L:juntar(L)){
     let s=l.t,f=fch(s),n=f?.n,m;const viejo=new RegExp(`^\\W*(\\d{2})\\s+((?:${MM})[a-z]*)\\.?\\s+(\\d{1,2})\\s`,'i').exec(s);
     if(viejo&&nMes(viejo[2])&&(!f||+viejo[1]>=20&&+viejo[1]<=40&&!/^\W*\d{1,2}[\/.-]/.test(s))){ym=`20${viejo[1]}-${p2(nMes(viejo[2]))}`;f={f:`${ym}-${p2(viejo[3])}`};n=viejo[0].length}
     else if(!f&&ym&&(m=/^\W*(\d{2})\s+\d{4,}/.exec(s))){f={f:`${ym}-${m[1]}`};n=2+s.indexOf(m[1])}
     if(!f)continue;
-    const im=[...s.matchAll(RIMP)].filter(m=>m.index>=n);if(!im.length)continue;
-    const p=plain(s);if(/su pago|pago (en|recibido|electronico)|saldo|pago minimo|limite|cierre|vencimiento|\btna\b|\btea\b|\btotal\b/.test(p))continue;
-    const u=im[im.length-1],a=parse(u[0]),neg=/-/.test(u[0]);if(!(a>0))continue;if(neg){dev++;continue}
+    const im=[...s.matchAll(RIMP)].filter(m=>m.index>=n);if(!im.length||new RegExp(RF.source.slice(4),'i').test(s.slice(n,im[0].index)))continue; // dos fechas: es el encabezado, no una compra
+    const p=plain(s),fin=/financ|plan v|refinanc/.test(p);if(/su pago|pago (en|recibido|electronico)|pago minimo|limite|cierre|vencimiento|\btea\b|\btotal\b/.test(p)||!fin&&/saldo|\btna\b/.test(p))continue;
+    const u=im[im.length-1],a=parse(u[0]),neg=/-/.test(u[0]);if(!(a>0))continue;
     const x=l.x[u.index+u[0].trimEnd().length-1],cur=x!=null&&xU!=null&&xP!=null?Math.abs(x-xU)<Math.abs(x-xP)?'USD':'ARS':/usd|u\$s/i.test(s)?'USD':'ARS';
-    let d=s.slice(n,im[0].index),q=null;const c=/(?:\bc(?:uota|ta|uo)?s?\.?\s*)?\b(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})\b/i.exec(d);
+    let d=s.slice(n,im[0].index),q=null;const c=/(?:\bc(?:uota|ta|uo)?s?\.?\s*)?\b(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})\b/i.exec(d)||fin&&/\b(\d{1,2})-(\d{2})\b/.exec(d);
     if(c&&+c[1]>=1&&+c[1]<=+c[2]&&+c[2]>1&&+c[2]<=60){q=[+c[1],+c[2]];d=d.replace(c[0],' ')}
-    d=d.replace(/\b(usd|u\$s)\b.*$/i,'').replace(/\b\d{4,}[a-z]?\b/gi,' ').replace(/^[\s*K]+(?=[^a-z]*\s|\*)/,'').replace(/\b(merpago|mercpago|mercadopago|dlo|payu)\s*\*\s*(ar\s*\*)?/i,'').replace(/[*]+/g,' ').replace(/\s+/g,' ').replace(/^[^\p{L}\d]+|[^\p{L}\d.)]+$/gu,'').trim();
+    d=d.replace(/\((?:tna|\s*\d)[^)]*\)?.*$/i,'').replace(/(usd|u\$s)\s*$/i,'').replace(/\b(usd|u\$s)\b.*$/i,'').replace(/\b\d{4,}[a-z]?\b/gi,' ').replace(/^[\s*K]+(?=[^a-z]*\s|\*)/,'').replace(/\b(merpago|mercpago|mercadopago|dlo|payu)\s*\*\s*(ar\s*\*)?/i,'').replace(/[*]+/g,' ').replace(/\s+/g,' ').replace(/^[^\p{L}\d]+|[^\p{L}\d.)]+$/gu,'').trim();
     if(!/[a-zñ]{2}/i.test(d))d='Compra con tarjeta';
-    out.push({date:f.f,a,cur,q,name:(d===d.toUpperCase()?d.toLowerCase().replace(/(^|[\s.])\p{L}/gu,c=>c.toUpperCase()):d).slice(0,60)});
+    const o={date:f.f,a,cur,q,name:nombre(d===d.toUpperCase()?d.toLowerCase().replace(/(^|[\s.])\p{L}/gu,c=>c.toUpperCase()):d,p)};
+    if(neg)(/plan v|^\W*[\d\W]*[a-z]{0,3}\W*cr\.|pago/.test(p)?pagos:devs).push(o);else out.push(o);
   }
   if(!out.length)return null;
-  const tm=P.match(/(?:saldo actual|total a pagar|total consumos)[^\d\n]*((?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})/),k={};
+  const IM='(-?\\s*(?:\\d{1,3}(?:\\.\\d{3})+|\\d+),\\d{2})',bus=(...l)=>{for(const x of l){const m=new RegExp(x+'[^\\d\\n]*?'+IM).exec(P);if(m)return parse(m[1])}return null},k={};
   out.forEach(o=>{const b=[o.date,plain(o.name),o.a,o.cur].join('|');k[b]=(k[b]||0)+1;o.h=hash(b+'|'+k[b]+(o.q?'|t':''))});
-  return{l:out,vto,marca,total:tm?parse(tm[1]):null,dev};
+  // Una devolución baja la última compra anterior del mismo comercio
+  for(const d of devs){const c=out.filter(o=>o.cur===d.cur&&!o.q&&o.name===d.name&&o.date<=d.date&&o.a>d.a).sort((a,b)=>a.date<b.date?1:-1)[0];if(c){c.a=Math.round((c.a-d.a)*100)/100;c.dv=Math.round(((c.dv||0)+d.a)*100)/100}else dev++}
+  const total=bus('saldo actual','total a pagar','total consumos'),prev=bus('saldo anterior'),s=out.reduce((a,o)=>a+(o.cur==='ARS'?o.a:0),0),resto=total?Math.round((total-s)*100)/100:0;
+  // Lo que quedó sin pagar del resumen anterior también se debe
+  if(prev&&resto>1&&resto<=prev+1)out.push({date:out.map(o=>o.date).sort()[0],a:resto,cur:'ARS',q:null,ant:1,name:'Saldo del resumen anterior',h:hash(['saldo',marca,vto,resto].join('|'))});
+  // Pago mínimo y tasa: del encabezado, o de la columna que queda debajo del título
+  const col_=(re)=>{for(let i=0;i<L.length;i++){const m=re.exec(plain(L[i].t));if(!m)continue;const x=L[i].x[m.index+m[0].length-1];for(const l of[L[i],...L.slice(i+1,i+4)]){const v=[...l.t.matchAll(RIMP)].filter(z=>l!==L[i]||z.index>m.index);if(v.length)return parse((x==null||l===L[i]?v[0]:v.reduce((a,b)=>Math.abs(l.x[b.index+b[0].length-1]-x)<Math.abs(l.x[a.index+a[0].length-1]-x)?b:a))[0])}}return null};
+  const min=col_(/pago minimo/),tn=/\btna[^\d\n]{0,12}(\d{2,3}[.,]\d{1,3}) ?%/.exec(P.slice(Math.max(0,P.search(/interes nominal anual|saldos financiados|punitorio/)-20)))||/tasas?\b[^\d]{0,60}(\d{2,3}[.,]\d{1,3}) ?%/.exec(P);
+  return{l:out,vto,marca,total,dev,min:min&&total&&min<=total?min:null,tna:tn?+tn[1].replace(',','.'):null};
 }
+const l_id=l=>{const m=/\d{9,}/.exec(l.t);return m?l.x[m.index]:1e4}; // dónde empieza la columna del número de operación
 // Extracto de cuenta en PDF: cada importe va a la columna cuyo título le queda más cerca
 function extracto(L){
   const h=L.find(l=>/fecha/i.test(l.t)&&/importe|monto|d[eé]bito|valor/i.test(l.t)),H=h&&h.x.length?[...plain(h.t).matchAll(/debitos?|creditos?|importe|monto|valor|saldo/g)].map(m=>({n:m[0],x:h.x[m.index+m[0].length-1]})):[],rows=[['fecha','descripcion',...H.map(c=>c.n)]];
+  const F=L.filter(l=>l.y!=null&&fch(l.t)&&l.t.match(RIMP)),su=new Map();
+  if(h)for(const l of L)if(l.y!=null&&l.x0>h.x0+15&&!fch(l.t)&&!l.t.match(RIMP)&&l.t.trim().length>1&&l!==h){const c=F.filter(f=>f.p===l.p&&Math.abs(f.y-l.y)<15).sort((a,b)=>Math.abs(a.y-l.y)-Math.abs(b.y-l.y))[0];if(c&&(c.t.length&&l.x0<l_id(c)))(su.get(c)||su.set(c,[]).get(c)).push(l)}
   for(const l of L.some(l=>l.x.length)?L:juntar(L)){const f=fch(l.t);if(!f)continue;const im=[...l.t.matchAll(RIMP)].filter(m=>m.index>=f.n);if(!im.length)continue;
-    const r=[f.f,l.t.slice(f.n,im[0].index).replace(/\b\d{5,}\b/g,' ').trim(),...H.map(()=>'')];
+    const z=su.get(l)||[],op=/\b\d{9,}\b/.exec(l.t.slice(f.n))?.[0],r=[f.f,[...z.filter(o=>o.y>l.y),{t:l.t.slice(f.n,im[0].index).replace(/\b\d{5,}\b/g,' ')},...z.filter(o=>o.y<l.y)].map(o=>o.t.trim()).filter(Boolean).join(' '),...H.map(()=>'')];
     if(H.length)for(const m of im){const x=l.x[m.index+m[0].trimEnd().length-1];let b=0;H.forEach((c,i)=>{if(Math.abs(c.x-x)<Math.abs(H[b].x-x))b=i});r[2+b]=m[0].trim().replace(/^(.*\d)\s*-$/,'-$1')}else r.push(im[0][0].trim().replace(/^(.*\d)\s*-$/,'-$1'));
-    rows.push(r)}
+    if(op)r.op=op;rows.push(r)}
   return H.length?rows:rows.slice(1).length?[['fecha','descripcion','importe'],...rows.slice(1)]:[];
 }
-const renglones=L=>{const t=resumen(L);if(t){tarjeta(t);return}preview(extracto(L))};
+// Mercado Pago: totales y titular, para comprobar que no falte nada y reconocer las transferencias a uno mismo
+function cuentaMP(L){const T=L.map(l=>l.t).join('\n'),P=plain(T);if(!/resumen de cuenta/.test(P)||!/cvu/.test(P))return null;const v=k=>{const m=new RegExp(k+':?\\s*\\$\\s*(-?\\s*[\\d.]+,\\d\\d)').exec(P);return m?parse(m[1]):null},i=L.findIndex(l=>/resumen de cuenta/.test(plain(l.t))),pe=/periodo:?\s*(.+?\d{4})/.exec(P);
+  return{marca:'Mercado Pago',tipo:'cuenta',entradas:v('entradas'),salidas:v('salidas'),saldo:v('saldo final'),titular:plain(L[i+1]?.t||'').match(/[a-z]{3,}/g)||[],periodo:pe?cap(pe[1]):''}}
+const renglones=L=>{const t=resumen(L);if(t){tarjeta(t);return}const c=cuentaMP(L);preview(extracto(L),c)};
 let tj=null;
+// Si ya le pusiste categoría a ese comercio, la próxima vez entra con esa
+const catDe=n=>{const p=plain(n),l=items.filter(i=>i.cat&&CATS[i.cat]&&plain(i.name)===p);return l.length?l.reduce((a,b)=>(b.ed||b.at||0)>=(a.ed||a.at||0)?b:a).cat:guess(n)};
 function tarjeta(t){
   const known=new Set(items.flatMap(i=>[i.id,...Object.keys(i.src||{})])),mails=items.filter(i=>i.mail&&i.kind==='g');tj=t;
+  const hay=items.some(i=>i.tj===t.marca&&i.date<t.vto);
   found=t.l.filter(o=>!known.has(o.h)).map(o=>{const us=o.cur==='USD',
     // cuotas que ya entraron por el mail o por un resumen anterior
     m=o.q?items.find(i=>i.n===o.q[1]&&(i.cur==='USD')===us&&Math.abs(i.amount-o.a)<2&&(i.est||i.tj)):mails.find(i=>i.amount===o.a&&(i.cur==='USD')===us&&Math.abs(days(i.date,o.date))<=3);
-    return{...o,t:1,m,cat:guess(o.name),on:!m||!!(o.q&&m.est)}}).sort((x,y)=>x.date<y.date?1:-1);
+    return{...o,t:1,m,cat:o.ant||/^(plan v|financiaci)/i.test(o.name)?'tar':catDe(o.name),on:o.ant?!hay:!m||!!(o.q&&m.est)}}).sort((x,y)=>x.date<y.date?1:-1);
   const s=c=>t.l.filter(o=>o.cur===c).reduce((a,o)=>a+o.a,0),A=Math.round(s('ARS')*100)/100;
-  mostrar(t.l.length,`${t.marca}. ${both({ARS:A,USD:s('USD')})} en total.${t.total&&Math.abs(t.total-A)>1?` El resumen dice ${money(t.total,'ARS')}: puede incluir saldo anterior o descuentos. Revisá que no falte nada.`:t.total?' Coincide con el resumen.':''}${t.dev?` Dejé afuera ${t.dev===1?'una devolución':t.dev+' devoluciones o pagos'}.`:''}`);
-  $('tvw').hidden=false;$('tv').value=t.vto||'';
+  mostrar(t.l.length,`${t.marca}. ${both({ARS:A,USD:s('USD')})} en total.${t.total&&Math.abs(t.total-A)>1?` El resumen dice ${money(t.total,'ARS')}: puede incluir saldo anterior o descuentos. Revisá que no falte nada.`:t.total?' Coincide con el total del resumen.':''}${t.dev?` Dejé afuera ${t.dev===1?'una devolución':t.dev+' devoluciones'} sin compra a la que restarla.`:''}`);
+  $('tvw').hidden=$('tpw').hidden=false;$('tv').value=t.vto||'';$('tp').checked=!!t.vto&&t.vto<today();
 }
 let found=[];
-function preview(rows){tj=null;$('tvw').hidden=true;
+let cta=null;
+function preview(rows,c){tj=null;cta=c||null;const todas=rows;
+  // Un pago devuelto (misma operación) no es un gasto
+  if(c){const dv=new Set(rows.filter(r=>/^devoluci/.test(plain(r[1]))).map(r=>r.op));rows=rows.filter(r=>!r.op||!dv.has(r.op));}
+  $('tvw').hidden=$('tpw').hidden=true;
   const known=new Set(items.flatMap(i=>[i.id,...Object.keys(i.src||{})])),mails=items.filter(i=>i.mail&&i.kind==='g'),all=readRows(rows),used=new Set();
   if(!all.length)throw 0;
   found=all.filter(o=>!known.has(o.h)&&!mails.some(i=>i.amount===o.a&&(i.cur==='USD')===(o.cur==='USD')&&Math.abs(days(i.date,o.date))<=3)).sort((x,y)=>x.date<y.date?1:-1).map(o=>{
     const nm=plain(o.name),c=o.cur==='USD'?'USD':'ARS';
     const v=month(idx(o.date)).find(x=>!x.paid&&!used.has(x.it.id+x.key)&&(x.it.cur==='USD'?'USD':'ARS')===c&&Math.abs(days(o.date,x.date))<=20&&(x.amount===o.a||plain(x.it.name).length>3&&nm.includes(plain(x.it.name))||x.it.emp&&plain(x.it.emp).length>3&&nm.includes(plain(x.it.emp))));
     if(v)used.add(v.it.id+v.key);
-    return{...o,v,cat:guess(o.name),on:!/reserva|inversion|plazo fijo|pago (de )?(tu |la )?tarjeta|fondo comun|entre cuentas|cuenta propia/.test(nm)};
+    // Ya marcado como pagado a mano: no se carga otra vez
+    const y=!v&&month(idx(o.date)).concat(month(idx(o.date)-1)).find(x=>x.paid&&x.it.kind==='v'&&!x.it.tj&&!used.has(x.it.id+x.key)&&x.amount===o.a&&(x.it.cur==='USD'?'USD':'ARS')===c&&Math.abs(days(o.date,x.date))<=20);
+    if(y)used.add(y.it.id+y.key);
+    const pr=cta&&/transferencia enviada/.test(nm)&&cta.titular.length>1&&cta.titular.filter(w=>nm.includes(w)).length>=Math.min(3,cta.titular.length);
+    return{...o,name:cta?corto(o.name):o.name,v,y,pr,cat:catDe(cta?corto(o.name):o.name),on:!y&&!pr&&!/reserva|inversion|plazo fijo|pago (de )?(tu |la )?tarjeta|fondo comun|entre cuentas|cuenta propia/.test(nm)};
   });
-  mostrar(all.length);
+  let x='';if(cta){const s=Math.round(readRows(rows).reduce((a,o)=>a+(o.cur==='ARS'?o.a:0),0)*100)/100,d=Math.round(todas.filter(r=>/^devoluci/.test(plain(r[1]))).reduce((a,r)=>a+Math.abs(toNum(r[2])),0)*100)/100;x=cta.salidas&&Math.abs(cta.salidas-s-d)<1?`Coincide con las salidas del resumen (${money(cta.salidas,'ARS')}${d?`, y ${money(d,'ARS')} te los devolvieron`:''}).`:cta.salidas?`El resumen dice que salieron ${money(cta.salidas,'ARS')} y leí ${money(s,'ARS')}. Revisá que no falte nada.`:''}
+  mostrar(all.length,x);
 }
+const corto=n=>n.replace(/^pago de cuota /i,'Cuota de ').replace(/^(pago en tienda f[ií]sica|pago con qr|pago de servicio|pago)\s+(?=\S)/i,'').replace(/^transferencia enviada\s+(?=\S)/i,'Transferencia a ').replace(/^RAPPI ARG SAS$/i,'Rappi').replace(/^CABIFY SA$/i,'Cabify').replace(/^GRUPO FARMACITY$/i,'Farmacity');
 function mostrar(todos,extra){
   $('i1').hidden=true;$('i2').hidden=false;$('ierr').hidden=true;const dup=todos-found.length;
-  $('isum').textContent=(found.length?found.length===1?"1 gasto nuevo.":`${found.length} gastos nuevos.`:'No hay gastos nuevos.')+(dup?dup===1?" 1 ya estaba cargado.":` ${dup} ya estaban cargados.`:'')+(found.some(o=>!o.on)?' Dejé sin marcar los pagos de tarjeta y movimientos propios, para no contarlos dos veces.':'');if(extra)$('isum').textContent=`${$('isum').textContent.replace(/ Dejé sin marcar.*/,'')} ${extra}`;
-  $('ilist').innerHTML=found.map((o,i)=>`<label class="im"><input type="checkbox" data-i="${i}" id="im${i}" ${o.on?'checked':''}>${icon({name:o.name,cat:o.cat})}<span class="t"><strong>${esc(o.name)}</strong><span>${+o.date.slice(8)} ${MES[idx(o.date)%12].slice(0,3)} ${o.date.slice(0,4)}, ${o.t&&o.q?`cuota ${o.q[0]} de ${o.q[1]}${o.m?', ya estaba: le pongo la fecha':''}`:o.t&&o.m?'ya entró por el mail':o.v?'paga el vencimiento de '+esc(o.v.it.name):CATS[o.cat][0].replace('Suscrip.','Suscripciones')}</span></span><span class="amt">${money(o.a,o.cur)}</span></label>`).join('');cnt();
+  $('isum').textContent=(found.length?found.length===1?"1 gasto nuevo.":`${found.length} gastos nuevos.`:'No hay gastos nuevos.')+(dup?dup===1?" 1 ya estaba cargado.":` ${dup} ya estaban cargados.`:'')+(extra?' '+extra:'')+(!tj&&found.some(o=>!o.on)?' Dejé sin marcar lo que ya estaba pagado, los pagos de tarjeta y los movimientos entre tus cuentas, para no contarlos dos veces.':'');
+  $('ilist').innerHTML=found.map((o,i)=>`<label class="im"><input type="checkbox" data-i="${i}" id="im${i}" ${o.on?'checked':''}>${icon({name:o.name,cat:o.cat})}<span class="t"><strong>${esc(o.name)}</strong><span>${+o.date.slice(8)} ${MES[idx(o.date)%12].slice(0,3)} ${o.date.slice(0,4)}, ${o.t&&o.q?`cuota ${o.q[0]} de ${o.q[1]}${o.m?', ya estaba: le pongo la fecha':''}`:o.t&&o.m?'ya entró por el mail':o.y?'ya está pagado: '+esc(o.y.it.name):o.pr?'es una transferencia a tu nombre':o.dv?`con ${money(o.dv,o.cur)} que te devolvieron`:o.v?'paga el vencimiento de '+esc(o.v.it.name):CATS[o.cat][0].replace('Suscrip.','Suscripciones')}</span></span><span class="amt">${money(o.a,o.cur)}</span></label>`).join('');cnt();
 }
-function cnt(){const n=found.filter(o=>o.on).length;$('isave').textContent=n===1?'Cargar 1 gasto':`Cargar ${n} gastos`;$('isave').hidden=!n}
+function cnt(){const n=found.filter(o=>o.on).length;$('isave').textContent=n===1?'Cargar 1 gasto':`Cargar ${n} gastos`;$('isave').hidden=!n&&!(tj||cta)&&true;if(!n&&(tj||cta)){$('isave').textContent='Guardar solo el resumen'}}
 const ierr=t=>{$('ierr').textContent=t;$('ierr').hidden=false};
 const BADF='No encontré movimientos. Tiene que haber fecha, descripción e importe.';
-function ireset(){$('i1').hidden=false;$('i2').hidden=true;$('ierr').hidden=true;$('ifile').value='';$('itext').value='';$('pww').hidden=true;$('ipw').value='';pdfb=null}
+function ireset(){$('i1').hidden=false;$('i2').hidden=true;$('ierr').hidden=true;$('ifile').value='';$('itext').value='';$('pww').hidden=true;$('ipw').value='';pdfb=null;tj=cta=null}
 $('imp').onclick=()=>{ireset();$('idlg').showModal()};$('iclose').onclick=()=>$('idlg').close();$('iback').onclick=ireset;
 $('ilist').onchange=e=>{found[e.target.dataset.i].on=e.target.checked;cnt()};
 let pdfb=null;
+$('ipeg').onclick=async()=>{
+  $('ierr').hidden=true;const no='El celular no me dejó leer lo copiado. Mantené apretado el cuadro y elegí Pegar, o elegí el PDF con el botón Archivo.';
+  try{const l=await navigator.clipboard.read();for(const i of l){const k=i.types.find(x=>/pdf/.test(x));if(k)return abrirArchivo(await i.getType(k))}
+    for(const i of l)if(i.types.includes('text/plain')){$('itext').value=await(await i.getType('text/plain')).text();if($('itext').value.trim())return $('iread').click()}
+    ierr('Lo que copiaste es un archivo, y el navegador no deja que una página lo lea así. Tocá Archivo y elegilo, no hace falta moverlo ni copiarlo.')}
+  catch{try{const s=await navigator.clipboard.readText();if(!s.trim())throw 0;$('itext').value=s;$('iread').click()}catch{ierr(no);$('itext').focus()}}
+};
 $('iread').onclick=()=>{const v=$('itext').value;$('ierr').hidden=true;try{const L=v.split(/\r?\n/).filter(s=>s.trim()).map(t=>({t,x:[]}));if(TARJ.test(plain(v))&&resumen(L)){renglones(L);return}
   try{preview(csv(v))}catch{preview(extracto(L))}}catch{ierr(BADF)}};
 // Pegar el archivo directamente, en el cuadro o en cualquier parte de la ventana
@@ -603,7 +654,7 @@ async function abrirArchivo(f){
     let t='';if(!xl){try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('windows-1252').decode(buf)}}
     if(/<table/i.test(t))preview([...new DOMParser().parseFromString(t,'text/html').querySelectorAll('tr')].map(r=>[...r.cells].map(c=>c.textContent.trim())));
     else if(xl){
-      if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='xlsx.js';s.onload=ok;s.onerror=()=>no('lib');document.head.append(s)});
+      try{await lib('xlsx.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','XLSX')}catch{throw'lib'}
       const w=XLSX.read(buf),rows=w.SheetNames.map(n=>XLSX.utils.sheet_to_json(w.Sheets[n],{header:1,defval:''})).sort((a,b)=>readRows(b).length-readRows(a).length)[0];preview(rows);
     }else preview(csv(t));
   }catch(x){ierr(x==='lib'?'No se pudo cargar el lector de Excel. Probá con el archivo en CSV.':BADF)}
@@ -613,16 +664,17 @@ $('isave').onclick=async()=>{
   const put=async fn=>{for(let k=0;;k++)try{return await fn()}catch(e){if(k>4||!['resource_exhausted','unavailable'].includes(e?.code))throw e;await new Promise(r=>setTimeout(r,1000*2**k))}};
   try{
     if(tj&&!/^\d{4}-\d\d-\d\d$/.test($('tv').value)){ierr('Poné cuándo vence la tarjeta.');$('tv').focus();b.disabled=false;return}
+    const rid=tj||cta?'_r_'+hash([(tj||cta).marca,tj?$('tv').value:cta.periodo].join('|')):null;if(rid)await guardarRes(rid,put);
     for(const o of l){
       b.textContent=`Guardando ${n+1} de ${l.length}`;
-      if(o.t){const vt=$('tv').value,[k,n_]=o.q||[1,0],ini=ymk(idx(vt)-k+1)+vt.slice(7),pg={};if(o.q)for(let j=1;j<k;j++)pg[ymk(idx(vt)-k+j)]=ymk(idx(vt)-k+j)+vt.slice(7);if(vt<today())pg[o.q?ymk(idx(vt)):'once']=vt;
-        if(o.m)await save(o.m.id,()=>put(()=>col.doc(o.m.id).update({date:ini,est:false,tj:tj.marca,src:{[o.h]:1}})));
-        else await save(o.h,()=>put(()=>col.doc(o.h).set({est:false,name:o.name,kind:'v',tj:tj.marca,compra:o.date,cur:o.cur,date:ini,rep:o.q?1:0,n:o.q?n_:null,cat:o.cat,amount:o.a,paid:pg,amts:{},hist:{},end:null,at:Date.now()})))}
+      if(o.t){const vt=$('tv').value,[k,n_]=o.q||[1,0],ini=ymk(idx(vt)-k+1)+vt.slice(7),pg={};if(o.q)for(let j=1;j<k;j++)pg[ymk(idx(vt)-k+j)]=ymk(idx(vt)-k+j)+vt.slice(7);if($('tp').checked)pg[o.q?ymk(idx(vt)):'once']=vt<today()?vt:today();
+        if(o.m)await save(o.m.id,()=>put(()=>col.doc(o.m.id).update({date:ini,est:false,tj:tj.marca,paid:pg,src:{[o.h]:1}})));
+        else await save(o.h,()=>put(()=>col.doc(o.h).set({est:false,res:rid,name:o.name,kind:'v',tj:tj.marca,compra:o.date,cur:o.cur,date:ini,rep:o.q?1:0,n:o.q?n_:null,cat:o.cat,amount:o.a,paid:pg,amts:{},hist:{},end:null,at:Date.now()})))}
       else if(o.v)await save(o.v.it.id,()=>put(()=>col.doc(o.v.it.id).update({paid:{[o.v.key]:o.date},amts:{[o.v.key]:o.a},src:{[o.h]:1}})));
-      else await save(o.h,()=>put(()=>col.doc(o.h).set({name:o.name,kind:'g',cur:o.cur,date:o.date,rep:0,n:null,cat:o.cat,amount:o.a,paid:{},amts:{},hist:{},end:null,at:Date.now()})));
+      else await save(o.h,()=>put(()=>col.doc(o.h).set({imp:1,...(rid?{res:rid}:{}),name:o.name,kind:'g',cur:o.cur,date:o.date,rep:0,n:null,cat:o.cat,amount:o.a,paid:{},amts:{},hist:{},end:null,at:Date.now()})));
       n++;
     }
-    $('idlg').close();sel=null;if(!flipping)M=idx(tj?$('tv').value:l[0].date);draw();toast(n===1?'1 gasto cargado':`${n} gastos cargados`);
+    $('idlg').close();sel=null;if(!flipping&&(tj||l.length))M=idx(tj?$('tv').value:l[0].date);draw();if(rid)radio(rid);toast((n===1?'1 gasto cargado':`${n} gastos cargados`)+(sinPdf?', pero no pude guardar el PDF':''));
   }catch{ierr(`Se guardaron ${n} de ${l.length}. Volvé a importar el mismo archivo: sigue donde quedó.`)}
   b.disabled=false;cnt();
 };
@@ -742,11 +794,11 @@ F.oninput=e=>{if(e.target.name==='cat')F.dataset.c=1;sync()};
 $('fn').onchange=()=>{if(!edit&&val('cat')==='otr'){const n=$('fn').value,q=QUICK.find(q=>plain(n).includes(plain(q[0])));$('c-'+(q?q[1]:guess(n))).checked=true}};
 $('close').onclick=()=>$('dlg').close();
 F.onsubmit=e=>{
-  e.preventDefault();
+  e.preventDefault();if(!$('dlg').open)return;
   const name=$('fn').value.trim(),a=parse($('fa').value)/parte(),date=$('fd').value,g=val('kind')==='g',r=$('fr').value,n=!g&&r==='c'?parseInt($('fq').value):null,rep=g?0:r==='c'?1:+r;
   const bad=!name?['fn','Falta el nombre.']:!(a>0)?['fa','Poné un monto mayor a cero.']:!/^\d{4}-/.test(date)?['fd','Falta la fecha.']:n!==null&&!(n>0&&n<=600)?['fq','Poné cuántas cuotas son.']:null;
   if(bad){$('err').textContent=bad[1];$('err').hidden=false;$(bad[0]).focus();return}
-  const d={est:false,varia:val('kind')==='i'&&rep>0&&$('fy').checked,desde:val('kind')==='v'&&+$('fv').value||null,div:div>1?div:null,name,kind:val('kind'),emp:et&&($('fe').value==='+'?$('feo').value.trim():$('fe').value)||null,cur:$('fc').value,date,rep,n,cat:val('kind')==='i'?'ing':val('cat')||'otr'},now=idx(today());
+  const d={ed:Date.now(),est:false,varia:val('kind')==='i'&&rep>0&&$('fy').checked,desde:val('kind')==='v'&&+$('fv').value||null,div:div>1?div:null,name,kind:val('kind'),emp:et&&($('fe').value==='+'?$('feo').value.trim():$('fe').value)||null,cur:$('fc').value,date,rep,n,cat:val('kind')==='i'?'ing':val('cat')||'otr'},now=idx(today());
   const old=edit&&items.find(i=>i.id===edit.id);
   if(edit&&!old){$('dlg').close();toast('Ese ítem ya no existe.');return}
   if(old){
@@ -838,6 +890,87 @@ function analisis(){
 }
 $('oan').onclick=analisis;
 // Reintegros: codigo/promos.json se revisa todos los meses. Cada promo se deja de mostrar sola al vencer
+// ---- Resúmenes guardados: el PDF y qué dice
+let ress=[],sinPdf=false;
+const arch=()=>window.archivos||{put:async(id,f)=>(await(await claude.use('assets')).upload(f)).id,get:async id=>{const r=await fetch('/_blob/'+id);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())},del:async id=>(await claude.use('assets')).delete(id)};
+async function guardarRes(id,put){
+  const v=ress.find(r=>r.id===id),d=tj?{marca:tj.marca,tipo:'tarjeta',f:$('tv').value,total:tj.total,min:tj.min,tna:tj.tna}:{marca:cta.marca,tipo:'cuenta',f:found.concat(ultimas).map(o=>o.date).sort().pop()||today(),periodo:cta.periodo,entradas:cta.entradas,salidas:cta.salidas,saldo:cta.saldo};
+  sinPdf=false;let pdf=v?.pdf||null;
+  if(pdfb&&!pdf)try{$('isave').textContent='Guardando el PDF';pdf=await arch().put(id,new Blob([pdfb],{type:'application/pdf'}))}catch{sinPdf=true}
+  await save(id,()=>put(()=>col.doc(id).set({...d,pdf,at:v?.at||Date.now()})));
+}
+let ultimas=[];
+const titulo=r=>r.tipo==='cuenta'?`${r.marca}, ${MES[idx(r.f)%12]}`:`${r.marca==='Tarjeta'?'Tarjeta':'Tarjeta '+r.marca}, ${MES[idx(r.f)%12]}`;
+function verRes(){
+  $('lb').innerHTML=(ress.length?ress.map(r=>`<button class="op" data-r="${esc(r.id)}">${esc(titulo(r))} ${r.f.slice(0,4)}<small>${r.tipo==='cuenta'?`Salieron ${money(r.salidas||0,'ARS')}`:`Vence el ${corta(r.f)}${r.total?', '+money(r.total,'ARS'):''}`}${r.pdf?'':' (sin PDF)'}</small></button>`).join(''):'<p class="hint" style="margin-top:12px">Todavía no hay ninguno. Cuando importes el PDF de tu tarjeta o de Mercado Pago, queda guardado acá y te muestro a dónde se fue la plata.</p>')+'<button class="go" id="limp" style="margin-top:14px">Importar un resumen</button>';
+  $('limp').onclick=()=>{$('ldlg').close();$('imp').click()};if(!$('ldlg').open)$('ldlg').showModal();
+}
+$('ors').onclick=()=>{$('mdlg').close();verRes()};
+$('lb').onclick=e=>{const b=e.target.closest('[data-r]');if(b){$('ldlg').close();radio(b.dataset.r)}};
+const deRes=r=>r.tipo==='cuenta'?items.filter(i=>i.res===r.id).map(i=>occ(i,idx(i.date))).filter(Boolean):caen(idx(r.f),i=>i.tj===r.marca&&i.date.slice(8)===r.f.slice(8));
+const temC=r=>r.tna/100*30/365*1.21; // costo mensual de financiar, con IVA
+function meses(d,p,i){if(p<=d*i)return null;let n=0,t=0;while(d>.5&&n<600){d=d*(1+i);const x=Math.min(p,d);d-=x;t+=x;n++}return{n,t}}
+function radio(id){
+  const r=ress.find(x=>x.id===id);if(!r){setTimeout(()=>ress.some(x=>x.id===id)&&radio(id),400);return}
+  const l=deRes(r),P=l.filter(o=>o.it.cur!=='USD'),tot=ars(P),pct=v=>Math.round(v/tot*100),g={},con=(a,b)=>`<div class="con"><strong>${a}</strong><span>${b}</span></div>`;let h='';
+  $('ydlgt').textContent=titulo(r);
+  h+=`<p class="prob" style="margin:14px 0 0">${both(add(l)).replace(' + ','<br><span style="font-size:24px">')}</p><p class="hint">${r.tipo==='cuenta'?`${esc(r.periodo||'')}. Entraron ${money(r.entradas||0,'ARS')} y te quedaron ${money(r.saldo||0,'ARS')}.`:`${l.length} movimientos. ${l.length&&l.every(o=>o.paid)?'Ya está pagado.':`Vence el ${corta(r.f)}.`}`}</p>`;
+  if(!tot)h+='<p class="hint">Las compras de este resumen ya no están cargadas.</p>';
+  else{
+    P.forEach(o=>{const n=/^pedidosya/i.test(o.it.name)?'PedidosYa':o.it.name,k=plain(n);(g[k]??={n,it:o.it,v:0,c:0}).v+=o.amount;g[k].c++});
+    const e=Object.values(g).sort((a,b)=>b.v-a.v),top=e.find(x=>!['tar','imp','casa'].includes(x.it.cat)&&!/^transferencia/i.test(x.n)&&x.c>1&&pct(x.v)>=5),tr=P.filter(o=>/^transferencia/i.test(o.it.name)),eb=e.find(x=>/^ebanx/i.test(x.n)&&x.c>2),banco=P.filter(o=>o.it.cat==='imp'||/^intereses/i.test(o.it.name)),b=ars(banco),fin=P.filter(o=>/^financiaci|^plan v/i.test(o.it.name));
+    if(top)h+=con(`<b class="cifra">${pct(top.v)}% se fue en ${esc(top.n)}</b>`,`${money(top.v,'ARS')} en ${top.c} compras, unos ${money(Math.round(top.v/top.c),'ARS')} cada una.${valorHora()?` Son ${enHoras(top.v)} de tu trabajo.`:''} Con una menos cada tres te quedaban ${money(Math.round(top.v/3),'ARS')}.`);
+    if(tr.length>1)h+=con(`<b class="cifra">${pct(ars(tr))}% fueron transferencias</b>`,`${money(ars(tr),'ARS')} en ${tr.length}. El resumen no dice para qué eran: tocá cada una en la lista del mes y ponele una categoría.`);
+    if(eb)h+=con(`${eb.c} pagos chicos a EBANX suman ${money(eb.v,'ARS')}`,'EBANX cobra en nombre de apps, juegos y tiendas del exterior. Si no reconocés alguno, fijate en Mercado Pago a qué corresponde.');
+    if(r.tipo!=='cuenta'&&b)h+=con(`${money(b,'ARS')} de impuestos e intereses`,`No compraste nada con esa plata: ${banco.length===1?'es un cargo':'son '+banco.length+' cargos'} del banco.`);
+    if(fin.length)h+=con(`${money(ars(fin),'ARS')} de una financiación anterior`,fin.map(o=>o.q||'').filter(Boolean).join(', ')+(fin[0].it.n?`. Termina en ${MES[(idx(fin[0].it.date)+fin[0].it.n-1)%12]}.`:''));
+    h+='<h3>A dónde se fue</h3>'+e.slice(0,8).map(x=>`<div class="cat"><span>${esc(x.n)}${x.c>1?` <span style="color:var(--mut)">× ${x.c}</span>`:''}</span><span class="amt">${money(x.v,'ARS')}</span><div><i style="width:${x.v/e[0].v*100}%;background:${(CATS[x.it.cat]||CATS.otr)[1]}"></i></div></div>`).join('')+(e.length>8?`<p class="hint">Y ${e.length-8} más por ${money(e.slice(8).reduce((a,x)=>a+x.v,0),'ARS')}.</p>`:'');
+    if(r.tipo!=='cuenta'){
+      const f=[];for(let m=idx(r.f)+1;m<idx(r.f)+7;m++){const v=ars(caen(m,i=>i.tj===r.marca&&i.n));if(v)f.push([m,v])}
+      if(f.length)h+='<h3>Lo que ya tenés en cuotas</h3><p class="hint">Antes de comprar nada nuevo con esta tarjeta.</p>'+f.map(([m,v])=>`<div class="cat"><span>${cap(MES[m%12])}</span><span class="amt">${money(v,'ARS')}</span><div><i style="width:${v/Math.max(...f.map(x=>x[1]))*100}%;background:var(--ink)"></i></div></div>`).join('');
+      if(r.tna&&r.min&&r.total>r.min)h+=`<h3>¿Y si pagás de a poco?</h3><p class="hint">Con la tasa de este resumen (${num(r.tna,2)}% anual, más IVA) y sin comprar nada más.</p><label class="f" style="margin-bottom:0">Pago por mes: <b id="yv" style="color:var(--ink)"></b><input type="range" class="ran" id="yr" min="${Math.round(r.total*.05)}" max="${Math.round(r.total)}" step="1000" value="${Math.round(r.min)}"></label><div id="ys" aria-live="polite"></div>`;
+    }
+  }
+  h+=`<div style="margin-top:24px">${r.pdf?'<button class="go" id="ypdf">Ver el PDF</button>':''}<button class="del" id="ydel">Borrar resumen y sus compras</button></div>`;
+  $('yb').innerHTML=h;if(!$('ydlg').open)$('ydlg').showModal();$('ydlg').scrollTop=0;
+  if($('yr')){const i=temC(r),m=()=>{let p=+$('yr').value;const pm=Math.abs(p-r.min)<=600;if(pm)p=r.min;if(p>r.total-1000)p=r.total;const x=meses(r.total,p,i);$('yv').textContent=money(p,'ARS')+(pm?' (el pago mínimo)':'');
+    $('ys').innerHTML=!x?con('No la terminás nunca',`Los intereses son ${money(Math.round(r.total*i),'ARS')} por mes, más de lo que pagás. La deuda crece.`):x.n===1?con('Lo pagás entero','Es lo único que no te cuesta intereses.'):con(`${x.n} meses y ${money(Math.round(x.t-r.total),'ARS')} de intereses`,`Terminás pagando ${money(Math.round(x.t),'ARS')} por una deuda de ${money(r.total,'ARS')}. Es una estimación: la tasa puede cambiar.`)};$('yr').oninput=m;m()}
+  if($('ypdf'))$('ypdf').onclick=()=>verPdf(r);
+  let seguro=false;$('ydel').onclick=async()=>{const l=items.filter(i=>i.res===r.id);if(!seguro){seguro=true;$('ydel').textContent=`Tocá otra vez para borrar el resumen y ${l.length} compras`;return}
+    $('ydel').disabled=true;try{for(const i of l)await save(i.id,()=>col.doc(i.id).delete());if(r.pdf)await arch().del(r.pdf).catch(()=>{});await save(r.id,()=>col.doc(r.id).delete());$('ydlg').close();toast('Resumen borrado')}catch{$('ydel').disabled=false}};
+}
+async function verPdf(r,clave){
+  $('zdlgt').textContent=titulo(r);$('zb').innerHTML='<p class="hint" style="margin-top:12px">Abriendo…</p>';if(!$('zdlg').open)$('zdlg').showModal();
+  try{await conPdf();const d=await pdfjsLib.getDocument({data:await arch().get(r.pdf),password:clave||undefined,isEvalSupported:false}).promise;$('zb').innerHTML='';
+    for(let n=1;n<=d.numPages&&$('zdlg').open;n++){const p=await d.getPage(n),v=p.getViewport({scale:Math.min(3,1400/p.getViewport({scale:1}).width)}),c=document.createElement('canvas');c.className='pag';c.width=v.width;c.height=v.height;c.setAttribute('role','img');c.setAttribute('aria-label',`Página ${n} de ${d.numPages}`);$('zb').append(c);await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise}
+    d.destroy();
+  }catch(x){if(x?.name==='PasswordException'){$('zb').innerHTML='<label class="f">Clave del PDF<input type="password" id="zc" autocomplete="off"></label><button class="go" id="zo">Abrir</button>'+(clave?'<p style="color:var(--red)">Esa clave no lo abre.</p>':'');$('zo').onclick=()=>verPdf(r,$('zc').value)}
+    else $('zb').innerHTML=`<p class="hint" style="margin-top:12px">No pude abrir el PDF${window.archivos?' en este teléfono: los archivos quedan en el celular donde los importaste':''}.</p>${window.archivos?'':`<a class="pill" style="display:inline-grid;place-items:center;color:inherit;text-decoration:none" href="/_blob/${esc(r.pdf)}" target="_blank" rel="noopener">Abrir aparte</a>`}`}
+}
+window.recibir=f=>abrirArchivo(f);
+// ---- Tu año: tres datos y una imagen para compartir, sin montos
+const PERS={del:['Paladar a domicilio','La cocina, bien, gracias.'],hor:['Fan del gustito','Un cafecito nunca es solo un cafecito.'],sup:['Capitanía del changuito','La heladera, siempre lista.'],tar:['Malabarista de cuotas','Tres en el aire y ninguna se cae.'],oci:['Alma de salidas','El plan siempre es sí.'],rop:['Estilo propio','El placard ya pide auxilio.'],tra:['En movimiento','Siempre yendo a algún lado.'],com:['Buen diente','Primero se come, después se charla.'],sus:['Todo en streaming','Falta tiempo, sobran series.'],sal:['Cuidarse primero','Salud ante todo.'],hij:['Todo por los chicos','Y vale cada peso.'],edu:['Cabeza en expansión','Siempre aprendiendo algo.'],serv:['La casa en orden','Luz, gas, internet y paz.'],casa:['La casa en orden','Primero el techo.']};
+function anio(){
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  const T=today(),Y=+T.slice(5,7)===1&&+T.slice(8)<16?+T.slice(0,4)-1:+T.slice(0,4),l=[];
+  // cada compra cuenta en su fecha real, y las cuotas una sola vez
+  for(const it of items){if(it.kind==='i'||it.cur==='USD'||/^(saldo del|financiaci|intereses|plan v|percepci|iva )/i.test(it.name))continue;const f=it.compra||it.date;if(it.kind==='g'||it.tj||it.n){if(+f.slice(0,4)===Y&&f<=T)l.push({n:/^pedidosya/i.test(it.name)?'PedidosYa':it.name,a:it.amount*(it.n||1),f,c:it.cat})}
+    else for(const k in it.paid||{})if(it.paid[k]&&+it.paid[k].slice(0,4)===Y)l.push({n:it.name,a:amountOf(it,k),f:it.paid[k],c:it.cat,s:1})}
+  $('wdlgt').textContent='Tu '+Y;
+  if(l.length<8){$('wb').innerHTML=`<p class="hint" style="margin-top:12px">Con ${l.length===1?'un solo gasto':l.length+' gastos'} todavía no hay mucho para contar. Importá el resumen de tu tarjeta y volvé.</p>`;$('wdlg').showModal();return}
+  const tot=l.reduce((a,x)=>a+x.a,0),por=k=>Object.entries(l.reduce((g,x)=>{const z=k(x);if(z!=null)(g[z]??=[0,0])[0]+=x.a,g[z][1]++;return g},{})),cs=por(x=>x.c).sort((a,b)=>b[1][0]-a[1][0]),ck=(cs.find(([k])=>!['otr','imp','casa','serv'].includes(k)&&PERS[k])||cs[0])[0],pe=PERS[ck]||['Un poco de todo','Difícil de encasillar.'],
+    lug=por(x=>x.s||/^transferencia|^cuota de/i.test(x.n)?null:x.n).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0])[0],ds=por(x=>x.s?null:new Date(+x.f.slice(0,4),x.f.slice(5,7)-1,+x.f.slice(8)).getDay()).sort((a,b)=>b[1][1]-a[1][1])[0],pc=Math.round(cs.find(([k])=>k===ck)[1][0]/tot*100),cn=(CATS[ck]||CATS.otr)[0].replace('Suscrip.','Suscripciones');
+  const D=[[`${pc}%`,`de mis gastos fue ${cn.toLowerCase()}`],lug&&lug[1][1]>1?[`${lug[1][1]} veces`,`en ${lug[0]}`]:[`${l.length}`,'gastos anotados'],ds?[cap(DIA[ds[0]]),'mi día preferido para gastar']:[`${l.length}`,'gastos anotados']];
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),F='Inter,system-ui,sans-serif';
+  const dib=()=>{x.fillStyle='#111112';x.fillRect(0,0,1080,1920);x.font=`500 30px ${F}`;for(let i=0;i<150;i++){x.fillStyle=['#26262a','#2f2f34','#3b3320','#1d3527'][i%4];const X=i*197%1080,Y_=i*331%1920;if(X<70||X>990||Y_<640&&(X-540)**2+(Y_-430)**2>6e4||Y_>1660&&Y_<1730||Y_>1830)x.fillText(i*7%3?'0':'1',X,Y_)}
+    x.save();x.translate(540,430);x.beginPath();x.arc(0,0,190,0,7);x.fillStyle='#f6c445';x.fill();x.lineWidth=14;x.strokeStyle='#f4f4f5';x.stroke();x.fillStyle='#111112';for(const s of[-1,1]){x.beginPath();x.ellipse(s*62,-34,17,26,0,0,7);x.fill()}x.beginPath();x.lineWidth=16;x.lineCap='round';x.strokeStyle='#111112';x.arc(0,18,82,.35,Math.PI-.35);x.stroke();x.restore();
+    const tx=(s,y,z,w,k)=>{x.fillStyle=k;x.textAlign='center';do{x.font=`${w} ${z}px ${F}`;z-=2}while(x.measureText(s).width>940&&z>24);x.fillText(s,540,y)};
+    tx(`Mi ${Y} con la plata`,740,44,500,'#a2a2aa');tx(pe[0],850,92,650,'#f4f4f5');tx(pe[1],925,42,400,'#a2a2aa');D.forEach(([a,b],i)=>{tx(a,1130+i*220,96,650,['#f6c445','#56d293','#f4f4f5'][i]);tx(b,1192+i*220,42,400,'#d0d0d6')});tx('pesito',1800,56,650,'#f4f4f5');x.textAlign='left'};
+  $('wb').innerHTML=`<img id="wi" alt="Mi ${Y}: ${esc(pe[0])}. ${esc(D.map(d=>d.join(' ')).join(', '))}"><p class="hint" style="text-align:center">No muestra ningún monto. Mantené apretada la imagen para guardarla.</p><button class="go" id="ws" hidden>Compartir</button><h3>Solo para vos</h3><div class="con"><strong>${money(tot,'ARS')} en ${l.length} gastos</strong><span>Lo que tenés cargado de ${Y}, con las compras en cuotas a su precio total.</span></div>${lug?`<div class="con"><strong>${esc(lug[0])}: ${money(lug[1][0],'ARS')}</strong><span>El lugar al que más volviste, ${lug[1][1]===1?'una vez':lug[1][1]+' veces'}.</span></div>`:''}`;
+  const pon=()=>{dib();$('wi').src=c.toDataURL('image/png')};pon();document.fonts?.load?.(`650 90px Inter`).then(pon).catch(()=>{});$('wdlg').showModal();$('wdlg').scrollTop=0;
+  c.toBlob(b=>{const f=new File([b],`mi-${Y}-pesito.png`,{type:'image/png'});let ok=false;try{ok=!!navigator.canShare?.({files:[f]})}catch{}$('ws').hidden=!ok;$('ws').onclick=()=>c.toBlob(b=>navigator.share({files:[new File([b],f.name,{type:'image/png'})]}).catch(()=>{}))});
+}
+$('oyr').onclick=anio;
 const PR={"revisado":"2026-12-25","fuentes":{"I":["Infobae","https://www.infobae.com/economia/2026/12/01/cuenta-dni-todos-los-beneficios-de-diciembre-2026/"],"E":["El Destape","https://www.eldestapeweb.com/sociedad/dias-descuentos-promociones-tope-ahorrar-supermercados-cuenta-dni-20261217111002"],"S":["Calcular Sueldo","https://calcularsueldo.com.ar/finanzas/16804/promociones-dia-diciembre-2026.html"]},"promos":[{"m":"Cuenta DNI","l":"Comercios de barrio","p":20,"d":[1,2,3,4,5],"t":6000,"c":"semana","min":null,"como":"Con dinero en cuenta, solo en locales adheridos","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Ferias y mercados bonaerenses","p":40,"d":[0,1,2,3,4,5,6],"t":6000,"c":"semana","min":null,"como":"","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Comercios universitarios","p":40,"d":[0,1,2,3,4,5,6],"t":6000,"c":"semana","min":null,"como":"","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Gastronomía","p":25,"d":[0,6],"t":8000,"c":"semana","min":null,"como":"En locales adheridos","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"YPF Full","p":25,"d":[0,6],"t":8000,"c":"semana","min":null,"como":"","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Veterinarias y pet shops","p":30,"d":[6],"t":8000,"c":"semana","min":null,"como":"","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Librerías de texto","p":10,"d":[1,2],"t":null,"c":null,"min":null,"como":"","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Farmacias y perfumerías","p":10,"d":[3,4],"t":null,"c":null,"min":null,"como":"","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Havanna, Antares, Lucciano’s y otras marcas","p":30,"d":[0,1,2,3,4,5,6],"t":15000,"c":"mes","min":null,"como":"","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Subte y colectivos habilitados","p":50,"d":[0,1,2,3,4,5,6],"t":8000,"c":"mes","min":null,"como":"Con “Pagar viaje con QR”","vio":["2026-12"],"hasta":"2026-12-31","f":"I"},{"m":"Cuenta DNI","l":"Día","p":10,"d":[1],"t":null,"c":null,"min":null,"como":"Con dinero en cuenta","vio":["2026-10","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Visa crédito Banco Provincia","l":"Día","p":20,"d":[1],"t":null,"c":null,"min":null,"como":"Pagando con NFC desde la app Cuenta DNI","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Cuenta DNI","l":"Nini Mayorista","p":15,"d":[2],"t":20000,"c":"semana","min":null,"como":"Con dinero en cuenta","vio":["2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Cuenta DNI","l":"Súper del interior bonaerense","p":15,"d":[2,3],"t":6000,"c":"semana","min":30000,"como":"Con dinero en cuenta: 5mentarios, La Amistad, Nodo, Super 8 y otros","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Cuenta DNI","l":"Carrefour","p":10,"d":[3],"t":null,"c":null,"min":15000,"como":"Con dinero en cuenta","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Cuenta DNI","l":"La Anónima","p":10,"d":[3],"t":5000,"c":"semana","min":25000,"como":"Con dinero en cuenta","vio":["2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Cuenta DNI","l":"Josimar","p":10,"d":[3],"t":6000,"c":"semana","min":null,"como":"Con dinero en cuenta","vio":["2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Cuenta DNI","l":"Chango Más","p":20,"d":[4],"t":null,"c":null,"min":null,"como":"Con dinero en cuenta","vio":["2026-10","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Visa crédito Banco Provincia","l":"Chango Más","p":20,"d":[4],"t":null,"c":null,"min":null,"como":"Pagando con NFC desde la app Cuenta DNI","vio":["2026-10","2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Visa débito Banco Provincia","l":"Coto","p":20,"d":[4],"t":null,"c":null,"min":null,"como":"Pagando con NFC desde la app Cuenta DNI","vio":["2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Cuenta DNI","l":"Cooperativa Obrera","p":15,"d":[5,6],"t":null,"c":null,"min":null,"como":"Con dinero en cuenta, en Lobos y La Plata","vio":["2026-11","2026-12"],"hasta":"2026-12-31","f":"E"},{"m":"Banco Ciudad","l":"Día","p":15,"d":[1,4],"t":null,"c":null,"min":null,"como":"Solo en la Ciudad de Buenos Aires","vio":["2026-12"],"hasta":"2026-12-31","f":"S"},{"m":"Banco Columbia","l":"Día","p":20,"d":[1,5],"t":10000,"c":"compra","min":null,"como":"Con tarjeta de crédito","vio":["2026-12"],"hasta":"2027-03-31","f":"S"},{"m":"Naranja X","l":"Día","p":20,"d":[2],"t":3000,"c":"semana","min":null,"como":"Plan inicial. Con los otros planes sube a 25% o 30%","vio":["2026-12"],"hasta":"2026-12-31","f":"S"},{"m":"Banco del Sol","l":"Día","p":25,"d":[2],"t":10000,"c":"mes","min":null,"como":"Con tarjeta de débito","vio":["2026-12"],"hasta":"2026-12-31","f":"S"},{"m":"Credicoop","l":"Día","p":25,"d":[3],"t":15000,"c":"semana","min":null,"como":"Con Cabal, desde la app del banco o MODO","vio":["2026-12"],"hasta":"2026-12-31","f":"S"},{"m":"Mercado Pago","l":"Día","p":10,"d":[3],"t":null,"c":null,"min":20000,"como":"Con dinero en cuenta. No son todos los miércoles: fijate en la app","vio":["2026-12"],"hasta":"2026-12-31","f":"S"},{"m":"Personal Pay","l":"Día","p":15,"d":[4],"t":null,"c":null,"min":20000,"como":"Con la Visa de Personal Pay","vio":["2026-12"],"hasta":"2026-12-31","f":"S"},{"m":"MODO","l":"Día","p":20,"d":[5,6],"t":20000,"c":"mes","min":35000,"como":"Con bancos adheridos, tope por banco","vio":["2026-12"],"hasta":"2026-12-31","f":"S"}]};
 let bd=null;
 const usa=()=>aj.medios||[],sumar=(d,n)=>{const x=new Date(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8)+n);return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())},dds=d=>new Date(+d.slice(0,4),d.slice(5,7)-1,+d.slice(8)).getDay();
@@ -912,7 +1045,7 @@ $('oci').onclick=()=>{$('mdlg').close();cierre()};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 // Carga en dos toques
 $('rap').onclick=()=>{$('ra').value='';$('rn').value='';$('rerr').hidden=true;$('rdlg').showModal();$('ra').focus()};
-$('rcats').onclick=e=>{const b=e.target.closest('[data-rc]');if(!b)return;const a=parse($('ra').value);if(!(a>0)){$('rerr').hidden=false;$('ra').focus();return}
+$('rcats').onclick=e=>{const b=e.target.closest('[data-rc]');if(!b||!$('rdlg').open)return;const a=parse($('ra').value);if(!(a>0)){$('rerr').hidden=false;$('ra').focus();return}
   const k=b.dataset.rc,name=$('rn').value.trim()||CATS[k][0].replace('Suscrip.','Suscripción'),ref=col.doc();$('rdlg').close();
   quiet(save(ref.id,()=>ref.set({est:false,name,kind:'g',cur:'ARS',date:today(),rep:0,n:null,cat:k,amount:a,paid:{},amts:{},hist:{},end:null,at:Date.now()})));
   toast(`${name}: ${money(a,'ARS')}${horas(a)>=.5?', '+enHoras(a)+' de trabajo':''}`,()=>quiet(save(ref.id,()=>ref.delete())));sel=null;if(!flipping)M=idx(today());draw()};
@@ -995,6 +1128,7 @@ async function start(h){
     const oj=s.docs.find(d=>d.id==='_ajustes')?.data();if(oj)aj=ajustar(oj);
     const cs=JSON.stringify(s.docs.find(d=>d.id==='_cats')?.data()?.lista||{});if(cs!==propias){propias=cs;for(const k in CATS)if(k.startsWith('p_'))delete CATS[k];for(const[k,c]of Object.entries(JSON.parse(cs)))CATS[k]=[limpio(c.n),/^#\w{6}$/.test(c.c)?c.c:'#4a4a55',null,limpio(c.e)];pintarCats()}
     const mt=s.docs.find(d=>d.id==='_meta')?.data();meta=mt?.mes>0?mt:null;$('omes').textContent=meta?`${meta.nombre||'Ahorrar'}: ${money(meta.mes,'ARS')} por mes`:'Cuánto querés guardar por mes';
+    ress=s.docs.filter(d=>d.id.startsWith('_r_')).map(d=>({id:d.id,...d.data()})).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.f)).sort((a,b)=>(a.f||'')<(b.f||'')?1:-1);
     const pl=s.docs.find(d=>d.id==='_plata')?.data();plata=typeof pl?.monto==='number'&&pl.desde?{base:0,...pl}:null;
     if(!s.metadata.fromCache){clearTimeout(slow);note()}
     if(s.metadata.fromCache&&s.empty&&!ready)return;
@@ -1039,6 +1173,8 @@ new MutationObserver(()=>{colores();pintar();andar()}).observe(document.document
 }
 </script><script>
 {
+// Archivo que llegó con "Compartir"
+if(location.search==='?compartido'&&window.caches){history.replaceState(null,'','./');caches.open('compartido').then(async c=>{const r=await c.match('archivo');if(!r)return;await c.delete('archivo');const f=await r.blob(),i=setInterval(()=>{const b=document.getElementById('imp');if(b.disabled)return;clearInterval(i);b.click();window.recibir(f)},100)}).catch(()=>{})}
 const $=i=>document.getElementById(i),say=t=>{$('bmsg').textContent=t};
 const hoy=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const entregar=async(f,ok)=>{
